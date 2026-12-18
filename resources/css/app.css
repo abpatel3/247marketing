@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+@import 'slick-carousel/slick/slick.css';
+@import 'slick-carousel/slick/slick-theme.css';
+@import 'aos/dist/aos.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --color-brand-green: #00c163;
+    --color-brand-dark-green: #068245;
+    --color-brand-bright-green: #26c96e;
+    --color-brand-navy: #003b52;
+    --color-brand-navy-muted: #2e5e71;
+    --color-brand-teal: #0f86b3;
+    --color-brand-blue: #00adee;
+    --color-brand-mint: #f3fbf7;
+    --color-brand-mint-soft: #eafbf3;
+    --color-brand-mint-card: #edfbf4;
+    --color-brand-mint-badge: #d2f6e5;
+    --color-brand-border: #e0e7ea;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        font-family: var(--font-sans);
+        color: #003b52;
+        background-color: #ffffff;
+        overflow-x: clip;
+    }
+
+    body {
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.help-hero-bg {
+    background:
+        radial-gradient(95.64% 204.32% at 12% 80%, #EEFCF5 0%, rgba(238, 252, 245, 0) 45%),
+        radial-gradient(93.85% 200.51% at 85% 15%, #DFF9EC 0%, rgba(223, 249, 236, 0) 48%),
+        linear-gradient(0deg, #FFFFFF, #FFFFFF);
+}
+
+.shadow-elevation-md {
+    box-shadow: 0px 8px 24px rgba(0, 59, 82, 0.12);
+}
+
+.shadow-card-mockup {
+    box-shadow: 0px 12px 32px 0px rgba(0, 59, 82, 0.14);
+}
+
+.ring-highlight-mint {
+    border: 2px solid #00c163;
+    box-shadow: 0px 0px 0px 8px #d2f6e5;
+}
+
+/* Slick Slider Overrides */
+.slick-slider {
+    user-select: text;
+}
+
+.industries-slider .slick-slide {
+    margin: 0 9px;
+}
+
+.testimonials-slider .slick-slide {
+    margin: 0 12px;
+}
+
+.industries-slider .slick-list,
+.testimonials-slider .slick-list {
+    overflow: visible;
+}
+
+@media (max-width: 639px) {
+    .industries-slider .slick-slide,
+    .testimonials-slider .slick-slide {
+        margin: 0;
+        padding: 0 16px;
+    }
+
+    .industries-slider .slick-list,
+    .testimonials-slider .slick-list {
+        overflow: hidden;
+    }
+}
+
+.slick-dots {
+    bottom: -36px;
+}
+
+.slick-dots li button:before {
+    font-size: 9px;
+    color: #003b52;
+    opacity: 0.25;
+}
+
+.slick-dots li.slick-active button:before {
+    color: #00c163;
+    opacity: 1;
+}
+
+/* Feature Folder-File Sticky Stacking */
+@media (min-width: 1024px) {
+    .feature-stack-card {
+        position: sticky;
+        top: calc(max(96px, 50vh - 280px) + var(--stack-index, 0) * 5px);
+        z-index: calc(10 + var(--stack-index, 0));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
