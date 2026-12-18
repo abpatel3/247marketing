@@ -49,4 +49,22 @@ class AssetUpload
 
         Storage::disk('public')->delete($storagePath);
     }
+
+    public static function url(string $path): string
+    {
+        if (Str::startsWith($path, ['http://', 'https://'])) {
+            return $path;
+        }
+
+        if (Str::startsWith($path, ['assets/', 'storage/'])) {
+            return asset($path);
+        }
+
+        $clean = ltrim($path, '/');
+        if (File::exists(public_path('assets/uploads/' . $clean))) {
+            return asset('assets/uploads/' . $clean);
+        }
+
+        return asset('storage/' . $clean);
+    }
 }

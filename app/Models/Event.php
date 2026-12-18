@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\AssetUpload;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
@@ -79,19 +80,11 @@ class Event extends Model
             return asset('assets/products/flow-maker/hero-flow-maker.jpg');
         }
 
-        if (Str::startsWith($this->image_path, ['http://', 'https://', 'assets/', 'storage/'])) {
-            return asset($this->image_path);
-        }
-
-        return asset('storage/' . ltrim($this->image_path, '/'));
+        return AssetUpload::url($this->image_path);
     }
 
     public static function resolveAssetUrl(string $path): string
     {
-        if (Str::startsWith($path, ['http://', 'https://', 'assets/', 'storage/'])) {
-            return asset($path);
-        }
-
-        return asset('storage/' . ltrim($path, '/'));
+        return AssetUpload::url($path);
     }
 }
