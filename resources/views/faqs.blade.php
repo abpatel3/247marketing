@@ -20,7 +20,7 @@
     <div class="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-[290px_minmax(0,1fr)] gap-8 items-start">
 
         {{-- Left Sidebar: Filter + Support Cards --}}
-        <aside class="space-y-4 lg:sticky lg:top-[104px]" data-aos="fade-right">
+        <aside class="space-y-4 lg:sticky lg:top-26" data-aos="fade-right">
             <div class="relative">
                 <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#848484]">
                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -39,7 +39,7 @@
                 <h2 class="text-[14.5px] font-bold leading-5 text-brand-navy">
                     Looking for Step-by-Step Guides?
                 </h2>
-                <p class="mt-2 text-[12.5px] leading-[19px] text-brand-navy-muted">
+                <p class="mt-2 text-[12.5px] leading-4.75 text-brand-navy-muted">
                     Visit the Help Center for detailed walkthroughs on connecting your WhatsApp number, building flows, and setting up templates.
                 </p>
                 <a href="{{ route('help.show') }}" class="mt-3 inline-flex items-center gap-1 text-[12.5px] font-bold text-brand-dark-green hover:underline">
@@ -52,7 +52,7 @@
                 <h2 class="text-[14.5px] font-bold leading-5 text-brand-navy">
                     Need Onboarding Guidance?
                 </h2>
-                <p class="mt-2 text-[12.5px] leading-[19px] text-brand-navy-muted">
+                <p class="mt-2 text-[12.5px] leading-4.75 text-brand-navy-muted">
                     Our team helps you configure your workspace and connect your WhatsApp Business API smoothly.
                 </p>
                 <a href="{{ route('contact.show') }}" class="mt-3 inline-flex items-center gap-1 text-[12.5px] font-bold text-brand-dark-green hover:underline">
@@ -107,7 +107,7 @@
 
     {{-- Bottom Green CTA Banner --}}
     <div data-aos="fade-up" class="mt-14 sm:mt-16 rounded-3xl bg-[rgba(14,159,77,1)] px-7 py-9 sm:px-10 sm:py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div class="max-w-[560px]">
+        <div class="max-w-140">
             <h2 class="text-[24px] sm:text-[28px] font-extrabold leading-tight text-white">
                 Ready to Get Started with 24x7Marketing?
             </h2>

@@ -10,8 +10,8 @@
                 Show a scrolling alert banner at the top of the website during WhatsApp outages or scheduled maintenance.
             </p>
         </div>
-        <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold {{ $notification->is_active ? 'bg-[#e9f8ef] text-[#068245]' : 'bg-gray-100 text-gray-600' }}">
-            <span class="h-2 w-2 rounded-full {{ $notification->is_active ? 'bg-[#068245]' : 'bg-gray-400' }}"></span>
+        <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold {{ $notification->is_active ? 'bg-[#e9f8ef] text-brand-dark-green' : 'bg-gray-100 text-gray-600' }}">
+            <span class="h-2 w-2 rounded-full {{ $notification->is_active ? 'bg-brand-dark-green' : 'bg-gray-400' }}"></span>
             {{ $notification->is_active ? 'Currently LIVE on site' : 'Currently OFF' }}
         </span>
     </div>

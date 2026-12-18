@@ -15,8 +15,8 @@
             'badge' => 'bg-[#00c163] text-white',
         ],
         'info' => [
-            'bar' => 'bg-[#068245] text-white border-[#056d39]',
-            'badge' => 'bg-white text-[#068245]',
+            'bar' => 'bg-brand-dark-green text-white border-[#056d39]',
+            'badge' => 'bg-white text-brand-dark-green',
         ],
     ];
 

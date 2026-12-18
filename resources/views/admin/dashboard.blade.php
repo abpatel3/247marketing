@@ -132,8 +132,8 @@
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-brand-border bg-brand-mint px-5 py-3.5">
             <div class="flex items-center gap-2.5">
                 <h2 class="text-sm font-bold text-brand-navy">Real Website Visitors</h2>
-                <span class="inline-flex items-center gap-1 rounded-full bg-[#e9f8ef] border border-[#b7e4c7] px-2.5 py-0.5 text-[10.5px] font-bold text-[#068245]">
-                    <span class="h-1.5 w-1.5 rounded-full bg-[#068245]"></span>
+                <span class="inline-flex items-center gap-1 rounded-full bg-[#e9f8ef] border border-[#b7e4c7] px-2.5 py-0.5 text-[10.5px] font-bold text-brand-dark-green">
+                    <span class="h-1.5 w-1.5 rounded-full bg-brand-dark-green"></span>
                     Bots &amp; Crawlers Filtered
                 </span>
             </div>
@@ -274,7 +274,7 @@
                                 </td>
                                 <td class="px-5 py-3 text-xs font-semibold text-brand-dark-green">{{ $inq->topic ?: 'General' }}</td>
                                 <td class="px-5 py-3">
-                                    <span class="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold capitalize {{ $inq->status === 'new' ? 'bg-[#e9f8ef] text-[#068245]' : 'bg-gray-100 text-gray-600' }}">
+                                    <span class="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold capitalize {{ $inq->status === 'new' ? 'bg-[#e9f8ef] text-brand-dark-green' : 'bg-gray-100 text-gray-600' }}">
                                         {{ $inq->status }}
                                     </span>
                                 </td>

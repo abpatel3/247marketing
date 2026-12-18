@@ -76,7 +76,7 @@
                                 <form method="POST" action="{{ route('admin.pricing-plans.toggle-active', $plan) }}">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold cursor-pointer {{ $plan->is_active ? 'bg-[#e9f8ef] text-[#068245]' : 'bg-gray-100 text-gray-600' }}">
+                                    <button type="submit" class="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold cursor-pointer {{ $plan->is_active ? 'bg-[#e9f8ef] text-brand-dark-green' : 'bg-gray-100 text-gray-600' }}">
                                         {{ $plan->is_active ? 'Active' : 'Hidden' }}
                                     </button>
                                 </form>

@@ -9,14 +9,14 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 {{-- Left Hero Copy --}}
                 <div class="lg:col-span-6" data-aos="fade-right">
-                    <span class="inline-block rounded-full border border-[#ccefd9] bg-[#e9f8ef] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[#068245]">
+                    <span class="inline-block rounded-full border border-[#ccefd9] bg-[#e9f8ef] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-brand-dark-green">
                         Flow Maker
                     </span>
-                    <h1 class="mt-3 text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.15] tracking-tight text-[#003b52]">
+                    <h1 class="mt-3 text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.15] tracking-tight text-brand-navy">
                         Build Smarter WhatsApp<br>
-                        <span class="text-[#068245]">Journeys Without Coding.</span>
+                        <span class="text-brand-dark-green">Journeys Without Coding.</span>
                     </h1>
-                    <p class="mt-4 max-w-xl text-sm sm:text-[15px] leading-relaxed text-[#2e5e71]">
+                    <p class="mt-4 max-w-xl text-sm sm:text-[15px] leading-relaxed text-brand-navy-muted">
                         Create interactive WhatsApp experiences that guide customers through enquiries, registrations, bookings and other business activities. Design conversation flows that make it easier for customers to take the next step.
                     </p>
 
@@ -27,7 +27,7 @@
                             'Conditional Conversation Paths',
                             'Automated Customer Journeys',
                         ] as $item)
-                            <li class="flex items-center gap-2.5 text-[13px] sm:text-sm font-medium text-[#003b52]">
+                            <li class="flex items-center gap-2.5 text-[13px] sm:text-sm font-medium text-brand-navy">
                                 <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#00b65a] text-white">
                                     <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                         <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.2 7.2a1 1 0 01-1.415 0l-3.6-3.6a1 1 0 111.414-1.42l2.893 2.894 6.493-6.494a1 1 0 011.415 0z" clip-rule="evenodd" />
@@ -39,11 +39,11 @@
                     </ul>
 
                     <div class="mt-7 flex flex-wrap items-center gap-3.5">
-                        <a href="{{ \App\Models\SiteSetting::current()->start_trial_url }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#068245] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#056d39] transition-colors">
+                        <a href="{{ \App\Models\SiteSetting::current()->start_trial_url }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-dark-green px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#056d39] transition-colors">
                             Start Free Trial &rarr;
                         </a>
-                        <a href="{{ \App\Models\SiteSetting::current()->book_demo_url }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#e0e7ea] bg-white px-5 py-3 text-sm font-semibold text-[#003b52] hover:border-[#068245] hover:text-[#068245] transition-colors">
-                            <svg class="h-3.5 w-3.5 text-[#068245]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <a href="{{ \App\Models\SiteSetting::current()->book_demo_url }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-border bg-white px-5 py-3 text-sm font-semibold text-brand-navy hover:border-brand-dark-green hover:text-brand-dark-green transition-colors">
+                            <svg class="h-3.5 w-3.5 text-brand-dark-green" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                 <path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.344-5.891a1.5 1.5 0 000-2.538L6.3 2.84z" />
                             </svg>
                             Book free demo
@@ -53,11 +53,11 @@
 
                 {{-- Right Hero Image --}}
                 <div class="lg:col-span-6" data-aos="fade-left" data-aos-delay="100">
-                    <div class="rounded-[20px] border border-[#e0e7ea] bg-white p-2.5 shadow-[0_18px_45px_rgba(0,59,82,0.08)]">
+                    <div class="rounded-[20px] border border-brand-border bg-white p-2.5 shadow-[0_18px_45px_rgba(0,59,82,0.08)]">
                         <img
                             src="{{ asset('assets/products/flow-maker/hero-flow-maker.jpg') }}"
                             alt="Team designing visual WhatsApp conversation flows on Flow Maker"
-                            class="w-full h-[260px] sm:h-[320px] lg:h-[340px] rounded-[14px] object-cover"
+                            class="w-full h-65 sm:h-80 lg:h-85 rounded-[14px] object-cover"
                         >
                     </div>
                 </div>
@@ -78,13 +78,13 @@
                 </div>
 
                 <div class="lg:col-span-6 space-y-4" data-aos="fade-left" data-aos-delay="80">
-                    <h2 class="text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-[#003b52]">
+                    <h2 class="text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-brand-navy">
                         More Than Just Basic Auto-Replies
                     </h2>
-                    <p class="text-base font-semibold text-[#003b52]">
+                    <p class="text-base font-semibold text-brand-navy">
                         Not every customer needs the same response.
                     </p>
-                    <p class="text-sm sm:text-[15px] leading-relaxed text-[#2e5e71]">
+                    <p class="text-sm sm:text-[15px] leading-relaxed text-brand-navy-muted">
                         Build conversation flows that adapt to customer choices, collect useful information and guide people towards the right action.
                     </p>
                 </div>
@@ -96,7 +96,7 @@
     <section class="bg-[#e9f8ef]/65 py-14 sm:py-20">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-xl text-center mb-10" data-aos="fade-up">
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#003b52]">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-brand-navy">
                     Create Your First Flow in Three Simple Steps
                 </h2>
             </div>
@@ -120,17 +120,17 @@
                     ],
                 ] as $index => $item)
                     <div
-                        class="rounded-2xl border border-[#e0e7ea] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#00c163] hover:bg-[#f3fbf7]/60 hover:shadow-[0_12px_30px_rgba(0,59,82,0.06)]"
+                        class="rounded-2xl border border-brand-border bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-green hover:bg-brand-mint/60 hover:shadow-[0_12px_30px_rgba(0,59,82,0.06)]"
                         data-aos="fade-up"
                         data-aos-delay="{{ $index * 80 }}"
                     >
-                        <span class="inline-block rounded bg-[#e9f8ef] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[#068245]">
+                        <span class="inline-block rounded bg-[#e9f8ef] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-brand-dark-green">
                             {{ $item['step'] }}
                         </span>
-                        <h3 class="mt-3 text-base font-bold text-[#003b52]">
+                        <h3 class="mt-3 text-base font-bold text-brand-navy">
                             {{ $item['title'] }}
                         </h3>
-                        <p class="mt-1.5 text-sm leading-relaxed text-[#2e5e71]">
+                        <p class="mt-1.5 text-sm leading-relaxed text-brand-navy-muted">
                             {{ $item['desc'] }}
                         </p>
                     </div>
@@ -143,7 +143,7 @@
     <section class="bg-white py-14 sm:py-20">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-xl text-center mb-10" data-aos="fade-up">
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#003b52]">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-brand-navy">
                     Everything You Need to Build Better Conversations
                 </h2>
             </div>
@@ -188,24 +188,24 @@
                     ],
                 ] as $index => $card)
                     <div
-                        class="group relative rounded-2xl border border-[#e0e7ea] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b7e4c7] hover:bg-[#e9f8ef]/70 hover:shadow-[0_12px_30px_rgba(0,59,82,0.06)]"
+                        class="group relative rounded-2xl border border-brand-border bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b7e4c7] hover:bg-[#e9f8ef]/70 hover:shadow-[0_12px_30px_rgba(0,59,82,0.06)]"
                         data-aos="fade-up"
                         data-aos-delay="{{ ($index % 3) * 80 }}"
                     >
-                        <span class="absolute top-5 right-5 text-lg font-extrabold text-[#003b52]/10 select-none">
+                        <span class="absolute top-5 right-5 text-lg font-extrabold text-brand-navy/10 select-none">
                             {{ $card['num'] }}
                         </span>
-                        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#e9f8ef] p-2 transition-colors duration-200 group-hover:bg-[#068245]">
+                        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#e9f8ef] p-2 transition-colors duration-200 group-hover:bg-brand-dark-green">
                             <img
                                 src="{{ asset('assets/products/flow-maker/icons/' . $card['icon']) }}"
                                 alt="{{ $card['title'] }}"
                                 class="h-5 w-5 object-contain transition-all duration-200 group-hover:brightness-0 group-hover:invert"
                             >
                         </div>
-                        <h3 class="text-base font-bold text-[#003b52]">
+                        <h3 class="text-base font-bold text-brand-navy">
                             {{ $card['title'] }}
                         </h3>
-                        <p class="mt-1.5 text-sm leading-relaxed text-[#2e5e71]">
+                        <p class="mt-1.5 text-sm leading-relaxed text-brand-navy-muted">
                             {{ $card['desc'] }}
                         </p>
                     </div>
@@ -215,10 +215,10 @@
     </section>
 
     {{-- Section 5: Turn Customer Interactions into Guided Journeys --}}
-    <section class="bg-[#f8fafb] py-14 sm:py-20 border-y border-[#e0e7ea]">
+    <section class="bg-[#f8fafb] py-14 sm:py-20 border-y border-brand-border">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-xl text-center mb-10" data-aos="fade-up">
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#003b52]">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-brand-navy">
                     Turn Customer Interactions into Guided Journeys
                 </h2>
             </div>
@@ -262,14 +262,14 @@
                             type="button"
                             data-journey-caption="{{ $journey['caption'] }}"
                             aria-pressed="{{ $journey['active'] ? 'true' : 'false' }}"
-                            class="flow-journey-tab flex w-full items-start gap-3.5 rounded-2xl border {{ $journey['active'] ? 'border-[#b7e4c7] bg-[#e9f8ef]' : 'border-[#e0e7ea] bg-white hover:border-[#b7e4c7]' }} p-4 text-left transition-all cursor-pointer"
+                            class="flow-journey-tab flex w-full items-start gap-3.5 rounded-2xl border {{ $journey['active'] ? 'border-[#b7e4c7] bg-[#e9f8ef]' : 'border-brand-border bg-white hover:border-[#b7e4c7]' }} p-4 text-left transition-all cursor-pointer"
                         >
-                            <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md {{ $journey['active'] ? 'bg-[#068245] text-white' : 'bg-[#e9f8ef] text-[#068245]' }} text-xs font-bold">
+                            <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md {{ $journey['active'] ? 'bg-brand-dark-green text-white' : 'bg-[#e9f8ef] text-brand-dark-green' }} text-xs font-bold">
                                 {{ sprintf('%02d', $index + 1) }}
                             </span>
                             <div>
-                                <p class="text-sm font-bold text-[#003b52]">{{ $journey['title'] }}</p>
-                                <p class="mt-0.5 text-xs leading-relaxed text-[#2e5e71]">{{ $journey['desc'] }}</p>
+                                <p class="text-sm font-bold text-brand-navy">{{ $journey['title'] }}</p>
+                                <p class="mt-0.5 text-xs leading-relaxed text-brand-navy-muted">{{ $journey['desc'] }}</p>
                             </div>
                         </button>
                     @endforeach
@@ -277,13 +277,13 @@
 
                 {{-- Right Preview Card --}}
                 <div class="lg:col-span-6" data-aos="fade-left" data-aos-delay="80">
-                    <div class="rounded-[20px] border border-[#e0e7ea] bg-white p-4 shadow-[0_14px_36px_rgba(0,59,82,0.06)]">
+                    <div class="rounded-[20px] border border-brand-border bg-white p-4 shadow-[0_14px_36px_rgba(0,59,82,0.06)]">
                         <img
                             src="{{ asset('assets/products/flow-maker/guided-journeys.png') }}"
                             alt="Guided WhatsApp customer journeys on Flow Maker"
-                            class="w-full h-[260px] sm:h-[310px] rounded-[14px] object-cover"
+                            class="w-full h-65 sm:h-77.5 rounded-[14px] object-cover"
                         >
-                        <div id="flow-journey-caption" class="mt-3 rounded-xl border border-[#d2f6e5] bg-[#f3fbf7] px-4 py-3 text-xs font-medium text-[#003b52]">
+                        <div id="flow-journey-caption" class="mt-3 rounded-xl border border-brand-mint-badge bg-brand-mint px-4 py-3 text-xs font-medium text-brand-navy">
                             Lead Capture Forms &mdash; Collect customer details and requirements through WhatsApp.
                         </div>
                     </div>
@@ -297,10 +297,10 @@
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-4" data-aos="fade-right">
-                    <h2 class="text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-[#003b52]">
+                    <h2 class="text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-brand-navy">
                         Frequently Asked Questions
                     </h2>
-                    <p class="mt-2.5 text-sm leading-relaxed text-[#2e5e71]">
+                    <p class="mt-2.5 text-sm leading-relaxed text-brand-navy-muted">
                         Everything you need to know about building interactive WhatsApp journeys with Flow Maker.
                     </p>
                 </div>
@@ -328,18 +328,18 @@
                             'a' => 'Yes. Reusable flow templates let you save time and launch similar customer journeys faster without rebuilding from scratch.',
                         ],
                     ] as $index => $faq)
-                        <div class="rounded-xl border border-[#e0e7ea] bg-white overflow-hidden">
+                        <div class="rounded-xl border border-brand-border bg-white overflow-hidden">
                             <button
                                 type="button"
-                                class="flow-faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-semibold text-[#003b52] hover:bg-[#f8fafb] transition-colors cursor-pointer"
+                                class="flow-faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-semibold text-brand-navy hover:bg-[#f8fafb] transition-colors cursor-pointer"
                                 aria-expanded="{{ $index === 0 ? 'true' : 'false' }}"
                             >
                                 <span>{{ $faq['q'] }}</span>
-                                <span class="flow-faq-badge inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full {{ $index === 0 ? 'bg-[#068245] text-white' : 'bg-[#e9f8ef] text-[#068245]' }} text-sm font-bold">
+                                <span class="flow-faq-badge inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full {{ $index === 0 ? 'bg-brand-dark-green text-white' : 'bg-[#e9f8ef] text-brand-dark-green' }} text-sm font-bold">
                                     {{ $index === 0 ? '−' : '+' }}
                                 </span>
                             </button>
-                            <div class="flow-faq-panel px-5 pb-4 text-sm leading-relaxed text-[#2e5e71] {{ $index === 0 ? '' : 'hidden' }}">
+                            <div class="flow-faq-panel px-5 pb-4 text-sm leading-relaxed text-brand-navy-muted {{ $index === 0 ? '' : 'hidden' }}">
                                 {{ $faq['a'] }}
                             </div>
                         </div>
@@ -359,22 +359,22 @@
                 tab.addEventListener('click', function () {
                     journeyTabs.forEach(function (other) {
                         other.classList.remove('border-[#b7e4c7]', 'bg-[#e9f8ef]');
-                        other.classList.add('border-[#e0e7ea]', 'bg-white');
+                        other.classList.add('border-brand-border', 'bg-white');
                         other.setAttribute('aria-pressed', 'false');
                         const badge = other.querySelector('span');
                         if (badge) {
-                            badge.classList.remove('bg-[#068245]', 'text-white');
-                            badge.classList.add('bg-[#e9f8ef]', 'text-[#068245]');
+                            badge.classList.remove('bg-brand-dark-green', 'text-white');
+                            badge.classList.add('bg-[#e9f8ef]', 'text-brand-dark-green');
                         }
                     });
 
-                    tab.classList.remove('border-[#e0e7ea]', 'bg-white');
+                    tab.classList.remove('border-brand-border', 'bg-white');
                     tab.classList.add('border-[#b7e4c7]', 'bg-[#e9f8ef]');
                     tab.setAttribute('aria-pressed', 'true');
                     const activeBadge = tab.querySelector('span');
                     if (activeBadge) {
-                        activeBadge.classList.remove('bg-[#e9f8ef]', 'text-[#068245]');
-                        activeBadge.classList.add('bg-[#068245]', 'text-white');
+                        activeBadge.classList.remove('bg-[#e9f8ef]', 'text-brand-dark-green');
+                        activeBadge.classList.add('bg-brand-dark-green', 'text-white');
                     }
 
                     if (journeyCaption) {
@@ -396,10 +396,10 @@
                     }
                     if (badge) {
                         badge.textContent = expanded ? '+' : '−';
-                        badge.classList.toggle('bg-[#068245]', !expanded);
+                        badge.classList.toggle('bg-brand-dark-green', !expanded);
                         badge.classList.toggle('text-white', !expanded);
                         badge.classList.toggle('bg-[#e9f8ef]', expanded);
-                        badge.classList.toggle('text-[#068245]', expanded);
+                        badge.classList.toggle('text-brand-dark-green', expanded);
                     }
                 });
             });

@@ -78,7 +78,7 @@
                                 <form method="POST" action="{{ route('admin.faqs.toggle-home', $faq) }}">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold cursor-pointer {{ $faq->show_on_home ? 'bg-[#068245] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
+                                    <button type="submit" class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold cursor-pointer {{ $faq->show_on_home ? 'bg-brand-dark-green text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
                                         {{ $faq->show_on_home ? '✓ Home' : 'Add to Home' }}
                                     </button>
                                 </form>
@@ -87,7 +87,7 @@
                                 <form method="POST" action="{{ route('admin.faqs.toggle-active', $faq) }}">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold cursor-pointer {{ $faq->is_active ? 'bg-[#e9f8ef] text-[#068245]' : 'bg-gray-100 text-gray-600' }}">
+                                    <button type="submit" class="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold cursor-pointer {{ $faq->is_active ? 'bg-[#e9f8ef] text-brand-dark-green' : 'bg-gray-100 text-gray-600' }}">
                                         {{ $faq->is_active ? 'Active' : 'Hidden' }}
                                     </button>
                                 </form>

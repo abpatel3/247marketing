@@ -59,7 +59,7 @@
                             </td>
                             <td class="px-4 py-3 text-brand-navy-muted">{{ $u->email }}</td>
                             <td class="px-4 py-3">
-                                <span class="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $u->is_admin ? 'bg-[#e9f8ef] text-[#068245]' : 'bg-gray-100 text-gray-600' }}">
+                                <span class="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $u->is_admin ? 'bg-[#e9f8ef] text-brand-dark-green' : 'bg-gray-100 text-gray-600' }}">
                                     {{ $u->is_admin ? 'Admin' : 'Standard' }}
                                 </span>
                             </td>

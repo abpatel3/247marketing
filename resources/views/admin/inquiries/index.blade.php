@@ -75,7 +75,7 @@
                             </td>
                             <td class="px-4 py-3">
                                 @if ($inquiry->topic)
-                                    <span class="inline-flex rounded-full bg-[#e9f8ef] px-2.5 py-0.5 text-[11px] font-semibold text-[#068245]">
+                                    <span class="inline-flex rounded-full bg-[#e9f8ef] px-2.5 py-0.5 text-[11px] font-semibold text-brand-dark-green">
                                         {{ $inquiry->topic }}
                                     </span>
                                 @else

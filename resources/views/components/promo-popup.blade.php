@@ -37,7 +37,7 @@
                 <div id="promo-step-form" class="hidden p-6 sm:p-8">
                     <div class="flex items-start justify-between gap-3">
                         <div>
-                            <span class="inline-block rounded-full bg-[#e9f8ef] px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#068245]">
+                            <span class="inline-block rounded-full bg-[#e9f8ef] px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.06em] text-brand-dark-green">
                                 Special Offer
                             </span>
                             <h3 class="mt-2 text-xl sm:text-2xl font-extrabold text-brand-navy leading-tight">{{ $promoPopup->form_title }}</h3>
@@ -99,7 +99,7 @@
 
                 {{-- Step 3: Thank You State --}}
                 <div id="promo-step-thanks" class="hidden p-7 sm:p-8 text-center">
-                    <div class="mx-auto flex h-13 w-13 items-center justify-center rounded-full bg-[#e9f8ef] text-[#068245]">
+                    <div class="mx-auto flex h-13 w-13 items-center justify-center rounded-full bg-[#e9f8ef] text-brand-dark-green">
                         <svg class="h-6.5 w-6.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="20 6 9 17 4 12" />
                         </svg>

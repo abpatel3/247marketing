@@ -10,8 +10,8 @@
                 Upload a promotional image. When a visitor clicks it, a Name / Phone / Message form opens; if closed without submitting, it reappears after 3 minutes (cached for 1 day).
             </p>
         </div>
-        <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold {{ $popup->is_active && $popup->image_path ? 'bg-[#e9f8ef] text-[#068245]' : 'bg-gray-100 text-gray-600' }}">
-            <span class="h-2 w-2 rounded-full {{ $popup->is_active && $popup->image_path ? 'bg-[#068245]' : 'bg-gray-400' }}"></span>
+        <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold {{ $popup->is_active && $popup->image_path ? 'bg-[#e9f8ef] text-brand-dark-green' : 'bg-gray-100 text-gray-600' }}">
+            <span class="h-2 w-2 rounded-full {{ $popup->is_active && $popup->image_path ? 'bg-brand-dark-green' : 'bg-gray-400' }}"></span>
             {{ $popup->is_active && $popup->image_path ? 'Currently LIVE on site' : 'Currently OFF' }}
         </span>
     </div>
