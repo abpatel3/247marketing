@@ -1,4 +1,4 @@
-<section id="features" class="relative overflow-x-clip mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-20 sm:pb-28">
+<section id="features" class="relative overflow-x-clip mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-20 sm:pb-28 sm:-mt-100">
     <div id="features-stack-wrapper" class="container relative mx-auto">
         <!-- Background "Features" watermark matching Figma (Manrope Medium, 387px, #000000 9%) -->
         <div id="features-watermark" aria-hidden="true" class="pointer-events-none select-none hidden lg:flex items-center justify-center absolute inset-x-0 top-0 z-0 h-140">

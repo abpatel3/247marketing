@@ -191,7 +191,10 @@
                                     rel="noopener noreferrer"
                                     class="pointer-events-none opacity-50 inline-flex items-center justify-center rounded-lg border border-brand-border bg-white px-3.5 py-2 text-xs font-semibold text-brand-navy hover:border-brand-dark-green hover:text-brand-dark-green transition-colors"
                                 >
-                                    Test &rarr;
+                                    <span>Test</span>
+                                    <svg width="11" height="8" viewBox="71 2 11 7.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="ml-1 inline-block">
+                                        <path d="M71.5282 6.30485V5.0291H79.2097L77.3872 3.2066L78.1634 2.43035L81.4034 5.67035L78.1634 8.91035L77.3872 8.1341L79.2164 6.30485H71.5282Z" fill="#003B52"/>
+                                    </svg>
                                 </a>
                                 <button
                                     id="qr-reset"

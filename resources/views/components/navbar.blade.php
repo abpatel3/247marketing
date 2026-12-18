@@ -201,7 +201,7 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-2.5 gap-y-1">
                                 @foreach ($solutionsMenu as $item)
                                     <a href="{{ $item['href'] }}" class="group flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 transition-colors duration-150 hover:bg-[#f2f5f6]">
-                                        <div class="flex items-start gap-2.5 min-w-0">
+                                        <div class="flex items-center gap-3 min-w-0">
                                             <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-mint-badge transition-colors duration-150 group-hover:bg-brand-green">
                                                 <img src="{{ asset('assets/solutions/' . $item['icon']) }}" alt="{{ $item['title'] }}" class="size-4.5 object-contain transition duration-150 group-hover:brightness-0 group-hover:invert">
                                             </span>
@@ -225,11 +225,11 @@
                             <span>Resources</span>
                             <img src="{{ asset('assets/figma/a3df7107-d13e-4a93-8056-4e92fefda36c.svg') }}" alt="" class="size-5">
                         </button>
-                        <div id="nav-resources-panel" data-dropdown-panel class="hidden absolute left-1/2 -translate-x-1/2 top-full w-[min(760px,calc(100vw-2rem))] max-h-[calc(100vh-110px)] overflow-y-auto rounded-3xl bg-white p-3.5 sm:p-4 shadow-[0px_16px_40px_rgba(0,59,82,0.12)] border border-brand-border z-50">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-2.5 gap-y-1">
+                        <div id="nav-resources-panel" data-dropdown-panel class="hidden absolute left-1/2 -translate-x-1/2 top-full w-[min(780px,calc(100vw-2rem))] max-h-[calc(100vh-110px)] overflow-y-auto rounded-3xl bg-white p-4 sm:p-5 shadow-[0px_16px_40px_rgba(0,59,82,0.12)] border border-brand-border z-50">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-1.5">
                                 @foreach ($resourcesMenu as $item)
                                     <a href="{{ $item['href'] }}" class="group flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 transition-colors duration-150 hover:bg-[#f2f5f6]">
-                                        <div class="flex items-start gap-2.5 min-w-0">
+                                        <div class="flex items-center gap-3 min-w-0">
                                             <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-mint-badge transition-colors duration-150 group-hover:bg-brand-green">
                                                 <img src="{{ asset('assets/resources/' . $item['icon']) }}" alt="{{ $item['title'] }}" class="size-4.5 object-contain transition duration-150 group-hover:brightness-0 group-hover:invert">
                                             </span>
@@ -261,7 +261,7 @@
                                         $productHref = str_starts_with($item['href'], '#') ? route('home') . $item['href'] : $item['href'];
                                     @endphp
                                     <a href="{{ $productHref }}" class="group flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 transition-colors duration-150 hover:bg-[#f2f5f6]">
-                                        <div class="flex items-start gap-2.5 min-w-0">
+                                        <div class="flex items-center gap-3 min-w-0">
                                             <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-mint-badge transition-colors duration-150 group-hover:bg-brand-green">
                                                 <img src="{{ asset('assets/products/' . $item['icon']) }}" alt="{{ $item['title'] }}" class="size-4.5 object-contain transition duration-150 group-hover:brightness-0 group-hover:invert">
                                             </span>
@@ -289,7 +289,7 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-2.5 gap-y-1">
                                 @foreach ($toolsMenu as $item)
                                     <a href="{{ $item['href'] }}" class="group flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 transition-colors duration-150 hover:bg-[#f2f5f6]">
-                                        <div class="flex items-start gap-2.5 min-w-0">
+                                        <div class="flex items-center gap-3 min-w-0">
                                             <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-mint-badge transition-colors duration-150 group-hover:bg-brand-green">
                                                 <img src="{{ asset('assets/tools/' . $item['icon']) }}" alt="{{ $item['title'] }}" class="size-4.5 object-contain transition duration-150 group-hover:brightness-0 group-hover:invert">
                                             </span>

@@ -240,13 +240,20 @@
                     {{ $event->gallery_heading ?: 'Photos from the Event' }}
                 </h2>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    @foreach ($gallery as $imgPath)
-                        <div class="overflow-hidden rounded-2xl border border-[#e0e7ea] bg-white shadow-2xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:auto-rows-[190px]">
+                    @foreach ($gallery as $index => $imgPath)
+                        @php
+                            $bentoSpan = match (true) {
+                                $index === 0 => 'lg:col-span-1 lg:row-span-2',
+                                $index === 1 => 'lg:col-span-2 lg:row-span-1',
+                                default => 'lg:col-span-1 lg:row-span-1',
+                            };
+                        @endphp
+                        <div class="{{ $bentoSpan }} overflow-hidden rounded-2xl border border-[#e0e7ea] bg-white shadow-2xs">
                             <img
                                 src="{{ \App\Models\Event::resolveAssetUrl($imgPath) }}"
-                                alt="{{ $event->title }} gallery photo"
-                                class="h-56 w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                                alt="{{ $event->title }} gallery photo {{ $index + 1 }}"
+                                class="h-56 lg:h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                             >
                         </div>
                     @endforeach

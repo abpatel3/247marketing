@@ -83,7 +83,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10" data-aos="fade-up" data-aos-delay="50">
                 {{-- Card 1 --}}
-                <div class="rounded-[14px] border border-brand-border bg-[#f7fbf9] p-6 transition-all duration-200 hover:border-brand-green/60 hover:bg-white hover:shadow-[0_8px_24px_rgba(0,59,82,0.06)]">
+                <div class="rounded-[14px] border border-brand-border bg-white p-6 transition-all duration-200 hover:border-brand-green hover:bg-brand-green/[0.07] hover:shadow-[0_8px_24px_rgba(0,59,82,0.06)]">
                     <div class="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-brand-mint-badge text-brand-dark-green mb-4">
                         <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="9" />
@@ -97,7 +97,7 @@
                 </div>
 
                 {{-- Card 2 --}}
-                <div class="rounded-[14px] border border-brand-border bg-[#f7fbf9] p-6 transition-all duration-200 hover:border-brand-green/60 hover:bg-white hover:shadow-[0_8px_24px_rgba(0,59,82,0.06)]">
+                <div class="rounded-[14px] border border-brand-border bg-white p-6 transition-all duration-200 hover:border-brand-green hover:bg-brand-green/[0.07] hover:shadow-[0_8px_24px_rgba(0,59,82,0.06)]">
                     <div class="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-brand-mint-badge text-brand-dark-green mb-4">
                         <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="12" y1="2" x2="12" y2="22" />
@@ -111,7 +111,7 @@
                 </div>
 
                 {{-- Card 3 --}}
-                <div class="rounded-[14px] border border-brand-border bg-[#f7fbf9] p-6 transition-all duration-200 hover:border-brand-green/60 hover:bg-white hover:shadow-[0_8px_24px_rgba(0,59,82,0.06)]">
+                <div class="rounded-[14px] border border-brand-border bg-white p-6 transition-all duration-200 hover:border-brand-green hover:bg-brand-green/[0.07] hover:shadow-[0_8px_24px_rgba(0,59,82,0.06)]">
                     <div class="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-brand-mint-badge text-brand-dark-green mb-4">
                         <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 3v18h18" />
@@ -125,7 +125,7 @@
                 </div>
 
                 {{-- Card 4 --}}
-                <div class="rounded-[14px] border border-brand-border bg-[#f7fbf9] p-6 transition-all duration-200 hover:border-brand-green/60 hover:bg-white hover:shadow-[0_8px_24px_rgba(0,59,82,0.06)]">
+                <div class="rounded-[14px] border border-brand-border bg-white p-6 transition-all duration-200 hover:border-brand-green hover:bg-brand-green/[0.07] hover:shadow-[0_8px_24px_rgba(0,59,82,0.06)]">
                     <div class="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-brand-mint-badge text-brand-dark-green mb-4">
                         <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="18" cy="5" r="3" />
@@ -142,7 +142,7 @@
                 </div>
 
                 {{-- Card 5 --}}
-                <div class="rounded-[14px] border border-brand-border bg-[#f7fbf9] p-6 transition-all duration-200 hover:border-brand-green/60 hover:bg-white hover:shadow-[0_8px_24px_rgba(0,59,82,0.06)]">
+                <div class="rounded-[14px] border border-brand-border bg-white p-6 transition-all duration-200 hover:border-brand-green hover:bg-brand-green/[0.07] hover:shadow-[0_8px_24px_rgba(0,59,82,0.06)]">
                     <div class="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-brand-mint-badge text-brand-dark-green mb-4">
                         <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -156,7 +156,7 @@
                 </div>
 
                 {{-- Card 6 --}}
-                <div class="rounded-[14px] border border-brand-border bg-[#f7fbf9] p-6 transition-all duration-200 hover:border-brand-green/60 hover:bg-white hover:shadow-[0_8px_24px_rgba(0,59,82,0.06)]">
+                <div class="rounded-[14px] border border-brand-border bg-white p-6 transition-all duration-200 hover:border-brand-green hover:bg-brand-green/[0.07] hover:shadow-[0_8px_24px_rgba(0,59,82,0.06)]">
                     <div class="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-brand-mint-badge text-brand-dark-green mb-4">
                         <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />

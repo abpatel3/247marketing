@@ -57,7 +57,9 @@
             <article data-aos="fade-up" data-aos-delay="{{ ($index % 3) * 70 }}"
                 class="flex flex-col justify-between rounded-3xl border border-brand-border bg-white hover:border-brand-green hover:bg-brand-green/[0.07] transition-colors duration-200 p-6 min-h-57">
                 <div>
-                    <img src="{{ asset($reason['icon']) }}" alt="" class="size-6">
+                    <div class="flex h-6 w-6 items-center justify-center">
+                        <img src="{{ asset($reason['icon']) }}" alt="" class="max-h-6 max-w-6 w-auto h-auto object-contain">
+                    </div>
                     <p class="mt-3 text-[12px] font-bold leading-4 text-[#007f41]">{{ $reason['num'] }}</p>
                     <h3 class="mt-1.5 text-[18px] font-bold leading-6.5 text-brand-navy">{{ $reason['title'] }}</h3>
                 </div>

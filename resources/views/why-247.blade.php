@@ -115,19 +115,19 @@
     {{-- The Difference Section --}}
     <section class="py-14 sm:py-16 lg:py-20 bg-white">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-165 mx-auto" data-aos="fade-up">
+            <div class="text-center max-w-[760px] mx-auto" data-aos="fade-up">
                 <span class="inline-flex items-center rounded-full bg-[#eefaf3] border border-brand-mint-badge px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.06em] text-brand-dark-green">
                     THE DIFFERENCE
                 </span>
                 <h2 class="mt-3.5 text-[28px] sm:text-[34px] font-extrabold leading-[1.2] tracking-[-0.4px] text-brand-navy">
                     Stop Losing Leads to Missed Messages and<br class="hidden sm:inline"> Delayed Replies
                 </h2>
-                <p class="mt-3 text-[14px] leading-[1.65] text-brand-navy-muted">
+                <p class="mt-3 max-w-[560px] mx-auto text-[14px] leading-[1.65] text-brand-navy-muted">
                     Scattered chats and manual follow-ups make customer communication harder than it needs to be. Here's how 247Marketing brings everything together.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10" data-aos="fade-up" data-aos-delay="50">
+            <div class="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10" data-aos="fade-up" data-aos-delay="50">
                 {{-- Without 24x7Marketing --}}
                 <div class="rounded-2xl border border-brand-border bg-white p-7 shadow-[0_2px_10px_rgba(0,59,82,0.03)]">
                     <span class="inline-flex items-center rounded-md bg-[#f1f5f9] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.06em] text-[#475569]">
