@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Event;
+use App\Support\AssetUpload;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -59,13 +60,13 @@ class EventController extends Controller
         $data = $this->validateEvent($request);
 
         if ($request->hasFile('image')) {
-            $data['image_path'] = $request->file('image')->store('events', 'public');
+            $data['image_path'] = AssetUpload::save($request->file('image'), 'events');
         }
 
         if ($request->hasFile('gallery_files')) {
             $uploaded = [];
             foreach ($request->file('gallery_files') as $file) {
-                $uploaded[] = $file->store('events/gallery', 'public');
+                $uploaded[] = AssetUpload::save($file, 'events/gallery');
             }
             $data['gallery_images'] = $uploaded;
         }
@@ -90,10 +91,8 @@ class EventController extends Controller
         $data = $this->validateEvent($request, $event);
 
         if ($request->hasFile('image')) {
-            if ($event->image_path && ! str_starts_with($event->image_path, 'assets/')) {
-                Storage::disk('public')->delete($event->image_path);
-            }
-            $data['image_path'] = $request->file('image')->store('events', 'public');
+            AssetUpload::delete($event->image_path);
+            $data['image_path'] = AssetUpload::save($request->file('image'), 'events');
         }
 
         $existingGallery = collect($request->input('existing_gallery', []))
@@ -103,7 +102,7 @@ class EventController extends Controller
 
         if ($request->hasFile('gallery_files')) {
             foreach ($request->file('gallery_files') as $file) {
-                $existingGallery[] = $file->store('events/gallery', 'public');
+                $existingGallery[] = AssetUpload::save($file, 'events/gallery');
             }
         }
         $data['gallery_images'] = $existingGallery;
@@ -117,8 +116,9 @@ class EventController extends Controller
 
     public function destroy(Event $event): RedirectResponse
     {
-        if ($event->image_path && ! str_starts_with($event->image_path, 'assets/')) {
-            Storage::disk('public')->delete($event->image_path);
+        AssetUpload::delete($event->image_path);
+        foreach ($event->gallery_images ?? [] as $galleryPath) {
+            AssetUpload::delete(is_string($galleryPath) ? $galleryPath : null);
         }
 
         $event->delete();

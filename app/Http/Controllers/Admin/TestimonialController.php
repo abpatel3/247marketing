@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Testimonial;
+use App\Support\AssetUpload;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -54,7 +55,7 @@ class TestimonialController extends Controller
         $data = $this->validateTestimonial($request, true);
 
         if ($request->hasFile('image')) {
-            $data['image_path'] = $request->file('image')->store('testimonials', 'public');
+            $data['image_path'] = AssetUpload::save($request->file('image'), 'testimonials');
         }
 
         $data['is_active'] = $request->boolean('is_active');
@@ -78,10 +79,8 @@ class TestimonialController extends Controller
         $data = $this->validateTestimonial($request, false);
 
         if ($request->hasFile('image')) {
-            if ($testimonial->image_path && ! str_starts_with($testimonial->image_path, 'assets/')) {
-                Storage::disk('public')->delete($testimonial->image_path);
-            }
-            $data['image_path'] = $request->file('image')->store('testimonials', 'public');
+            AssetUpload::delete($testimonial->image_path);
+            $data['image_path'] = AssetUpload::save($request->file('image'), 'testimonials');
         } else {
             unset($data['image_path']);
         }
@@ -96,9 +95,7 @@ class TestimonialController extends Controller
 
     public function destroy(Testimonial $testimonial): RedirectResponse
     {
-        if ($testimonial->image_path && ! str_starts_with($testimonial->image_path, 'assets/')) {
-            Storage::disk('public')->delete($testimonial->image_path);
-        }
+        AssetUpload::delete($testimonial->image_path);
 
         $testimonial->delete();
 

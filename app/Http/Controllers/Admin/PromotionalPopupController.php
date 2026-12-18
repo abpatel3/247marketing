@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\PromotionalPopup;
+use App\Support\AssetUpload;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -31,10 +32,8 @@ class PromotionalPopupController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            if ($popup->image_path && ! str_starts_with($popup->image_path, 'assets/')) {
-                Storage::disk('public')->delete($popup->image_path);
-            }
-            $data['image_path'] = $request->file('image')->store('popups', 'public');
+            AssetUpload::delete($popup->image_path);
+            $data['image_path'] = AssetUpload::save($request->file('image'), 'popups');
         }
 
         $data['is_active'] = $request->boolean('is_active');

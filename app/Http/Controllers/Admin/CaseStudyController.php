@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\CaseStudy;
+use App\Support\AssetUpload;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -62,7 +63,7 @@ class CaseStudyController extends Controller
         $data = $this->validateCaseStudy($request);
 
         if ($request->hasFile('hero_image_file')) {
-            $data['hero_image'] = $request->file('hero_image_file')->store('case-studies', 'public');
+            $data['hero_image'] = AssetUpload::save($request->file('hero_image_file'), 'case-studies');
         }
 
         $caseStudy = CaseStudy::create($data);
@@ -85,10 +86,8 @@ class CaseStudyController extends Controller
         $data = $this->validateCaseStudy($request, $caseStudy);
 
         if ($request->hasFile('hero_image_file')) {
-            if ($caseStudy->hero_image && ! str_starts_with($caseStudy->hero_image, 'assets/')) {
-                Storage::disk('public')->delete($caseStudy->hero_image);
-            }
-            $data['hero_image'] = $request->file('hero_image_file')->store('case-studies', 'public');
+            AssetUpload::delete($caseStudy->hero_image);
+            $data['hero_image'] = AssetUpload::save($request->file('hero_image_file'), 'case-studies');
         }
 
         $caseStudy->update($data);
@@ -100,9 +99,7 @@ class CaseStudyController extends Controller
 
     public function destroy(CaseStudy $caseStudy): RedirectResponse
     {
-        if ($caseStudy->hero_image && ! str_starts_with($caseStudy->hero_image, 'assets/')) {
-            Storage::disk('public')->delete($caseStudy->hero_image);
-        }
+        AssetUpload::delete($caseStudy->hero_image);
 
         $caseStudy->delete();
 

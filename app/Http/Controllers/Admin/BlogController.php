@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
+use App\Support\AssetUpload;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -84,8 +85,7 @@ class BlogController extends Controller
         $data = $this->validateBlog($request);
 
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('blog', 'public');
-            $data['image'] = 'storage/' . $path;
+            $data['image'] = AssetUpload::save($request->file('image'), 'blog');
         }
 
         if ($data['is_featured']) {
@@ -115,9 +115,8 @@ class BlogController extends Controller
             $this->deleteStoredImage($blog->image);
             $data['image'] = null;
         } elseif ($request->hasFile('image')) {
-            $this->deleteStoredImage($blog->image);
-            $path = $request->file('image')->store('blog', 'public');
-            $data['image'] = 'storage/' . $path;
+            AssetUpload::delete($blog->image);
+            $data['image'] = AssetUpload::save($request->file('image'), 'blog');
         } else {
             unset($data['image']);
         }
@@ -158,10 +157,10 @@ class BlogController extends Controller
         ]);
 
         $file = $request->file('upload') ?? $request->file('image');
-        $path = $file->store('blog/inline', 'public');
+        $path = AssetUpload::save($file, 'blog/inline');
 
         return response()->json([
-            'url' => asset('storage/' . $path),
+            'url' => asset($path),
         ]);
     }
 
@@ -347,8 +346,6 @@ class BlogController extends Controller
 
     private function deleteStoredImage(?string $imagePath): void
     {
-        if ($imagePath && str_starts_with($imagePath, 'storage/')) {
-            Storage::disk('public')->delete(substr($imagePath, strlen('storage/')));
-        }
+        AssetUpload::delete($imagePath);
     }
 }

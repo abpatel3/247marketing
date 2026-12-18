@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Industry;
+use App\Support\AssetUpload;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -58,7 +59,7 @@ class IndustryController extends Controller
         $data = $this->validateIndustry($request, true);
 
         if ($request->hasFile('image')) {
-            $data['image_path'] = $request->file('image')->store('industries', 'public');
+            $data['image_path'] = AssetUpload::save($request->file('image'), 'industries');
         }
 
         $data['is_active'] = $request->boolean('is_active');
@@ -82,10 +83,8 @@ class IndustryController extends Controller
         $data = $this->validateIndustry($request, false);
 
         if ($request->hasFile('image')) {
-            if ($industry->image_path && ! str_starts_with($industry->image_path, 'assets/')) {
-                Storage::disk('public')->delete($industry->image_path);
-            }
-            $data['image_path'] = $request->file('image')->store('industries', 'public');
+            AssetUpload::delete($industry->image_path);
+            $data['image_path'] = AssetUpload::save($request->file('image'), 'industries');
         } else {
             unset($data['image_path']);
         }
@@ -100,9 +99,7 @@ class IndustryController extends Controller
 
     public function destroy(Industry $industry): RedirectResponse
     {
-        if ($industry->image_path && ! str_starts_with($industry->image_path, 'assets/')) {
-            Storage::disk('public')->delete($industry->image_path);
-        }
+        AssetUpload::delete($industry->image_path);
 
         $industry->delete();
 

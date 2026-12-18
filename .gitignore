@@ -31,3 +31,4 @@ Thumbs.db
 /.gemini/
 /boost.json
 /.mcp.json
+*.zip
