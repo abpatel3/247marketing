@@ -494,10 +494,16 @@ Route::post('/promo-popup/submit', function (Request $request) {
 
 Route::post('/track-visit', function (Request $request) {
     $ua = $request->userAgent();
+    $ip = $request->ip();
 
-    // Reject bots, crawlers, and headless automation browsers
-    if ($request->boolean('webdriver') || \App\Models\SiteVisit::isBotUserAgent($ua)) {
-        return response()->json(['tracked' => false], 204);
+    // Ignore owner/internal IPs completely
+    if (\App\Models\SiteVisit::isExcludedIp($ip)) {
+        return response()->json(['tracked' => false, 'reason' => 'excluded_ip'], 204);
+    }
+
+    // Strict bot, crawler, AI-bot, prefetch, and headless browser filtering
+    if (\App\Models\SiteVisit::isBotRequest($request)) {
+        return response()->json(['tracked' => false, 'reason' => 'bot'], 204);
     }
 
     $path = '/' . ltrim((string) $request->input('path', '/'), '/');
@@ -506,20 +512,20 @@ Route::post('/track-visit', function (Request $request) {
     }
 
     $today = now()->toDateString();
-    $ip = $request->ip();
     $visitorHash = hash('sha256', ($ip ?? '0.0.0.0') . '|' . $ua . '|' . $today);
     $limitedPath = \Illuminate\Support\Str::limit($path, 255, '');
 
-    // Prevent duplicate entries when the same user opens the same page multiple times on the same day
+    // Keep 1 row per user per page per day, incrementing visit_count on repeat visits
     $existing = \App\Models\SiteVisit::where('visit_date', $today)
         ->where('visitor_hash', $visitorHash)
         ->where('path', $limitedPath)
         ->first();
 
     if ($existing) {
+        $existing->increment('visit_count');
         $existing->touch();
 
-        return response()->json(['tracked' => false, 'duplicate' => true]);
+        return response()->json(['tracked' => false, 'repeat' => true, 'visit_count' => $existing->visit_count]);
     }
 
     $location = \App\Models\SiteVisit::lookupLocation($ip);
@@ -533,7 +539,8 @@ Route::post('/track-visit', function (Request $request) {
         'path' => $limitedPath,
         'referrer' => \Illuminate\Support\Str::limit((string) $request->input('referrer', ''), 255, '') ?: null,
         'device_type' => \App\Models\SiteVisit::detectDevice($ua),
+        'visit_count' => 1,
     ]);
 
     return response()->json(['tracked' => true]);
-})->name('track.visit');
+})->middleware('throttle:60,1')->name('track.visit');

@@ -12,22 +12,27 @@
         $startDate = now()->subDays($days - 1)->startOfDay();
         $today = now()->toDateString();
 
-        $todayUnique = \App\Models\SiteVisit::whereDate('visit_date', $today)
+        $todayUnique = \App\Models\SiteVisit::excludeInternal()
+            ->whereDate('visit_date', $today)
             ->distinct('visitor_hash')
             ->count('visitor_hash');
 
-        $sevenDayUnique = \App\Models\SiteVisit::where('visit_date', '>=', now()->subDays(6)->toDateString())
+        $sevenDayUnique = \App\Models\SiteVisit::excludeInternal()
+            ->where('visit_date', '>=', now()->subDays(6)->toDateString())
             ->distinct('visitor_hash')
             ->count('visitor_hash');
 
-        $thirtyDayUnique = \App\Models\SiteVisit::where('visit_date', '>=', now()->subDays(29)->toDateString())
+        $thirtyDayUnique = \App\Models\SiteVisit::excludeInternal()
+            ->where('visit_date', '>=', now()->subDays(29)->toDateString())
             ->distinct('visitor_hash')
             ->count('visitor_hash');
 
-        $periodPageViews = \App\Models\SiteVisit::where('visit_date', '>=', $startDate->toDateString())->count();
+        $periodPageViews = (int) \App\Models\SiteVisit::excludeInternal()
+            ->where('visit_date', '>=', $startDate->toDateString())
+            ->sum('visit_count');
 
-        $dailyRows = \App\Models\SiteVisit::query()
-            ->selectRaw('visit_date, COUNT(DISTINCT visitor_hash) as unique_visitors, COUNT(*) as page_views')
+        $dailyRows = \App\Models\SiteVisit::excludeInternal()
+            ->selectRaw('visit_date, COUNT(DISTINCT visitor_hash) as unique_visitors, SUM(visit_count) as page_views')
             ->where('visit_date', '>=', $startDate->toDateString())
             ->groupBy('visit_date')
             ->orderBy('visit_date')

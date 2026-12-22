@@ -7,7 +7,7 @@
         <div>
             <h1 class="text-[22px] font-normal text-[#1d2327]">Real Visitor Logs (IP &amp; Location)</h1>
             <p class="mt-0.5 text-[13px] text-brand-navy-muted">
-                Every real human visit with IP address, city/country, page opened, device, referrer, and timestamp. Bots &amp; crawlers are filtered out.
+                Every real human visit with IP address, city/country, page opened, repeat count, device, referrer, and timestamp. Bots &amp; excluded IPs (<span class="font-mono text-[12px]">{{ implode(', ', $excludedIps) }}</span>) are filtered out.
             </p>
         </div>
         <a href="{{ route('admin.dashboard') }}" class="rounded-lg border border-brand-border bg-white px-3.5 py-2 text-[12.5px] font-semibold text-brand-navy hover:bg-brand-mint transition-colors">
@@ -80,6 +80,7 @@
                     <th class="px-4 py-3">IP Address</th>
                     <th class="px-4 py-3">Location</th>
                     <th class="px-4 py-3">Page Visited</th>
+                    <th class="px-4 py-3">Repeats</th>
                     <th class="px-4 py-3">Device</th>
                     <th class="px-4 py-3">Referrer</th>
                     <th class="px-4 py-3 text-right">Date &amp; Time</th>
@@ -105,6 +106,20 @@
                             </a>
                         </td>
                         <td class="px-4 py-3 whitespace-nowrap">
+                            @php
+                                $pageVisits = max(1, (int) ($visit->visit_count ?? 1));
+                                $ipSummary = $visit->ip_address ? ($ipTotals[$visit->ip_address] ?? null) : null;
+                            @endphp
+                            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $pageVisits > 1 ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-[#f2f5f6] text-brand-navy-muted' }}">
+                                {{ $pageVisits }}&times; {{ $pageVisits > 1 ? 'Repeat' : 'New' }}
+                            </span>
+                            @if ($ipSummary && (int) $ipSummary->total_visits > $pageVisits)
+                                <p class="mt-0.5 text-[10.5px] text-brand-navy-muted">
+                                    {{ $ipSummary->total_visits }} total &middot; {{ $ipSummary->total_days }}d
+                                </p>
+                            @endif
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap">
                             <span class="inline-flex rounded-full bg-[#eefaf3] px-2.5 py-0.5 text-[11px] font-semibold capitalize text-brand-dark-green">
                                 {{ $visit->device_type }}
                             </span>
@@ -125,7 +140,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="8" class="px-4 py-10 text-center text-brand-navy-muted">
+                        <td colspan="9" class="px-4 py-10 text-center text-brand-navy-muted">
                             No visitor logs found yet.
                         </td>
                     </tr>
