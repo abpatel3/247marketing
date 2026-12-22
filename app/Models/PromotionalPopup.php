@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\AssetUpload;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
@@ -42,6 +43,6 @@ class PromotionalPopup extends Model
             return asset($this->image_path);
         }
 
-        return asset('storage/' . ltrim($this->image_path, '/'));
+        return AssetUpload::url($this->image_path);
     }
 }

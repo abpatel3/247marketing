@@ -5,9 +5,6 @@
 
 @push('head')
     <meta name="robots" content="{{ $caseStudy->robots ?: 'index, follow' }}">
-    @if ($caseStudy->meta_keywords)
-        <meta name="keywords" content="{{ $caseStudy->meta_keywords }}">
-    @endif
     <link rel="canonical" href="{{ $caseStudy->canonical_url ?: route('case-studies.show', $caseStudy->slug) }}">
     <meta property="og:type" content="article">
     <meta property="og:title" content="{{ $caseStudy->meta_title ?: $caseStudy->title }}">
@@ -67,7 +64,7 @@
 
                     <div class="mt-7 flex flex-wrap items-center gap-3.5">
                         <a href="{{ $siteSettings->start_trial_url }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-dark-green px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#056d39] transition-colors">
-                            Start Free Trial &rarr;
+                            Get Started &rarr;
                         </a>
                         <a href="{{ $siteSettings->book_demo_url }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-border bg-white px-5 py-3 text-sm font-semibold text-brand-navy hover:border-brand-dark-green hover:text-brand-dark-green transition-colors">
                             <svg class="h-3.5 w-3.5 text-brand-dark-green" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

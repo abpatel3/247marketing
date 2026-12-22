@@ -21,7 +21,30 @@ class SiteSetting extends Model
         'facebook_url',
         'youtube_url',
         'instagram_url',
+        'crm_webhook_enabled',
+        'crm_webhook_url',
+        'crm_webhook_headers',
+        'crm_webhook_body_template',
+        'pricing_source',
+        'pricing_api_url',
     ];
+
+    protected $casts = [
+        'crm_webhook_enabled' => 'boolean',
+    ];
+
+    public const DEFAULT_CRM_BODY_TEMPLATE = <<<'JSON'
+{
+    "name": "{{name}}",
+    "phone": "{{phone}}",
+    "company_name": "{{company_name}}",
+    "email": "{{email}}",
+    "comments": "{{message}}",
+    "interested_in": [
+        "{{topic}}"
+    ]
+}
+JSON;
 
     public static function current(): self
     {

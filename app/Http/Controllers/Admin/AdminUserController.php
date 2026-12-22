@@ -22,7 +22,7 @@ class AdminUserController extends Controller
             }))
             ->orderByDesc('is_admin')
             ->orderBy('id')
-            ->paginate(20)
+            ->paginate(15)
             ->withQueryString();
 
         $stats = [

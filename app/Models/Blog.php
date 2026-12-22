@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasEncryptedRouteKey;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Blog extends Model
 {
+    use HasEncryptedRouteKey;
     protected $fillable = [
         'title',
         'slug',
@@ -69,12 +71,26 @@ class Blog extends Model
 
     public function getEffectiveMetaTitleAttribute(): string
     {
-        return $this->meta_title ?: ($this->title . ' | 247Marketing');
+        if ($this->meta_title) {
+            return \Illuminate\Support\Str::limit(trim($this->meta_title), 62, '...');
+        }
+
+        $suffix = ' | 247Marketing';
+        $maxTitle = 65 - mb_strlen($suffix);
+        $base = mb_strlen($this->title) > $maxTitle
+            ? \Illuminate\Support\Str::limit(trim($this->title), $maxTitle - 3, '...')
+            : trim($this->title);
+
+        return $base . $suffix;
     }
 
     public function getEffectiveMetaDescriptionAttribute(): string
     {
-        return $this->meta_description ?: $this->excerpt;
+        $raw = trim(strip_tags((string) ($this->meta_description ?: $this->excerpt)));
+
+        return mb_strlen($raw) > 160
+            ? \Illuminate\Support\Str::limit($raw, 157, '...')
+            : $raw;
     }
 
     public function getEffectiveCanonicalUrlAttribute(): string

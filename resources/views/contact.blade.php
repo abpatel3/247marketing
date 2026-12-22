@@ -90,11 +90,17 @@
                 @php
                     $topics = ['Sales & Demo', 'WhatsApp API Onboarding', 'Technical Support', 'Billing & Enterprise'];
                     $selectedTopic = old('topic', 'Sales & Demo');
+                    $contactCaptcha = \App\Support\FormCaptcha::challenge('contact');
                 @endphp
 
                 <form method="POST" action="{{ route('contact.submit') }}" class="mt-5 space-y-4">
                     @csrf
                     <input type="hidden" name="topic" id="contact-topic-input" value="{{ $selectedTopic }}">
+                    {{-- Invisible honeypot field for spam bots --}}
+                    <div class="hidden" aria-hidden="true">
+                        <label for="contact-website-url">Website</label>
+                        <input id="contact-website-url" name="website_url" type="text" tabindex="-1" autocomplete="off">
+                    </div>
 
                     {{-- Topic Pills --}}
                     <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Inquiry topic">
@@ -176,6 +182,24 @@
                             class="mt-1.5 w-full rounded-xl border border-brand-border bg-[#F2F5F6] px-4 py-3 text-[14px] text-brand-navy placeholder:text-[#848484] focus:border-brand-green focus:bg-white focus:outline-none transition-colors resize-y">{{ old('message') }}</textarea>
                         @error('message')
                             <p class="mt-1 text-[12px] text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Security Math Check (CAPTCHA) --}}
+                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-border bg-[#F2F5F6] px-4 py-3">
+                        <label for="contact-captcha" class="text-[12.5px] font-bold text-brand-navy">
+                            Security Check: What is <span class="rounded-md bg-white px-2 py-0.5 text-brand-dark-green border border-brand-border">{{ $contactCaptcha['question'] }}</span> ? <span class="text-brand-dark-green">*</span>
+                        </label>
+                        <input
+                            id="contact-captcha"
+                            name="captcha_answer"
+                            type="number"
+                            inputmode="numeric"
+                            required
+                            placeholder="Answer"
+                            class="w-24 rounded-lg border border-brand-border bg-white px-3 py-2 text-center text-[14px] font-bold text-brand-navy focus:border-brand-green focus:outline-none">
+                        @error('captcha_answer')
+                            <p class="w-full text-[12px] font-medium text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 

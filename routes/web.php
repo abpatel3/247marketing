@@ -8,10 +8,12 @@ use App\Http\Controllers\Admin\ContactInquiryController as AdminContactInquiryCo
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\IndustryController as AdminIndustryController;
+use App\Http\Controllers\Admin\PageSeoController as AdminPageSeoController;
 use App\Http\Controllers\Admin\PricingPlanController as AdminPricingPlanController;
 use App\Http\Controllers\Admin\PromotionalPopupController as AdminPromotionalPopupController;
 use App\Http\Controllers\Admin\SiteNotificationController as AdminSiteNotificationController;
 use App\Http\Controllers\Admin\SiteSettingController as AdminSiteSettingController;
+use App\Http\Controllers\Admin\SiteVisitController as AdminSiteVisitController;
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CaseStudyController;
@@ -32,37 +34,138 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/case-studies/{slug}', [CaseStudyController::class, 'show'])->name('case-studies.show');
 
 Route::get('/sitemap.xml', function () {
-    $blogs = \App\Models\Blog::published()
-        ->where('robots', 'not like', 'noindex%')
+    $urls = collect();
+    $seen = [];
+
+    $pushUrl = function (string $loc, ?string $lastmod = null, string $changefreq = 'weekly', float $priority = 0.8) use (&$urls, &$seen) {
+        if (isset($seen[$loc])) {
+            return;
+        }
+        $seen[$loc] = true;
+        $urls->push(compact('loc', 'lastmod', 'changefreq', 'priority'));
+    };
+
+    // 1. All active Page SEO URLs (including newly added URL paths)
+    \App\Models\PageSeo::active()
+        ->where('include_in_sitemap', true)
+        ->where(function ($q) {
+            $q->whereNull('robots')->orWhere('robots', 'not like', 'noindex%');
+        })
+        ->orderByDesc('sitemap_priority')
+        ->get()
+        ->each(function ($page) use ($pushUrl) {
+            $pushUrl(
+                $page->canonical_url ?: $page->full_url,
+                $page->updated_at?->toAtomString(),
+                $page->url_path === '/' ? 'daily' : 'weekly',
+                (float) ($page->sitemap_priority ?: 0.8)
+            );
+        });
+
+    // 2. Published Blog Posts
+    \App\Models\Blog::published()
+        ->where(function ($q) {
+            $q->whereNull('robots')->orWhere('robots', 'not like', 'noindex%');
+        })
         ->orderByDesc('updated_at')
-        ->get();
+        ->get()
+        ->each(function ($blog) use ($pushUrl) {
+            $pushUrl($blog->effective_canonical_url, $blog->updated_at?->toAtomString(), 'monthly', 0.9);
+        });
 
-    $staticUrls = [
-        route('home'),
-        route('blog.index'),
-        route('guides.show'),
-        route('pricing.show'),
-        route('about.show'),
-        route('contact.show'),
-        route('faqs.show'),
-        route('help.show'),
-        route('use-cases.show'),
-    ];
-
+    // 3. Active Case Studies
     \App\Models\CaseStudy::active()
         ->where(function ($q) {
             $q->whereNull('robots')->orWhere('robots', 'not like', 'noindex%');
         })
         ->orderBy('sort_order')
-        ->pluck('slug')
-        ->each(function ($slug) use (&$staticUrls) {
-            $staticUrls[] = route('case-studies.show', $slug);
+        ->get()
+        ->each(function ($cs) use ($pushUrl) {
+            $pushUrl($cs->canonical_url ?: route('case-studies.show', $cs->slug), $cs->updated_at?->toAtomString(), 'monthly', 0.8);
+        });
+
+    // 4. Active Events
+    \App\Models\Event::active()
+        ->where(function ($q) {
+            $q->whereNull('robots')->orWhere('robots', 'not like', 'noindex%');
+        })
+        ->orderByDesc('event_date')
+        ->get()
+        ->each(function ($event) use ($pushUrl) {
+            $pushUrl($event->canonical_url ?: route('events.detail', $event->slug), $event->updated_at?->toAtomString(), 'monthly', 0.7);
         });
 
     return response()
-        ->view('sitemap', ['staticUrls' => $staticUrls, 'blogs' => $blogs])
+        ->view('sitemap', ['urls' => $urls])
         ->header('Content-Type', 'application/xml');
 })->name('sitemap');
+
+Route::get('/llms.txt', function () {
+    $settings = \App\Models\SiteSetting::current();
+    $pages = \App\Models\PageSeo::active()->orderBy('group_name')->orderBy('page_name')->get()->groupBy('group_name');
+    $blogs = \App\Models\Blog::published()->orderByDesc('published_at')->limit(10)->get();
+    $caseStudies = \App\Models\CaseStudy::active()->orderBy('sort_order')->get();
+    $events = \App\Models\Event::active()->orderByDesc('event_date')->limit(10)->get();
+    $faqs = \App\Models\Faq::active()->orderBy('sort_order')->limit(15)->get();
+
+    $lines = [
+        '# 247Marketing',
+        '',
+        '> Official WhatsApp Business API & AI Automation platform by Webtual Technologies Pvt. Ltd. Zero markup on Meta conversation rates, bulk campaigns, no-code Flow Maker, AI Chatbot, multi-agent shared inbox, and live analytics.',
+        '',
+        '## Contact',
+        '- Website: ' . url('/'),
+        '- Email: ' . ($settings->support_email ?: 'support@24x7marketing.in'),
+        '- Phone: ' . ($settings->phone_number ?: ''),
+        '- Address: ' . ($settings->address ?: ''),
+        '',
+    ];
+
+    foreach ($pages as $group => $groupPages) {
+        $lines[] = "## {$group}";
+        foreach ($groupPages as $p) {
+            $desc = $p->meta_description ? ': ' . $p->meta_description : '';
+            $lines[] = "- [{$p->page_name}]({$p->full_url}){$desc}";
+        }
+        $lines[] = '';
+    }
+
+    if ($caseStudies->isNotEmpty()) {
+        $lines[] = '## Case Studies';
+        foreach ($caseStudies as $cs) {
+            $lines[] = "- [{$cs->title}](" . route('case-studies.show', $cs->slug) . "): {$cs->subtitle}";
+        }
+        $lines[] = '';
+    }
+
+    if ($blogs->isNotEmpty()) {
+        $lines[] = '## Recent Blog Articles';
+        foreach ($blogs as $b) {
+            $lines[] = "- [{$b->title}](" . route('blog.show', $b->slug) . ')';
+        }
+        $lines[] = '';
+    }
+
+    if ($events->isNotEmpty()) {
+        $lines[] = '## Events';
+        foreach ($events as $ev) {
+            $lines[] = "- [{$ev->title}](" . route('events.detail', $ev->slug) . ") — {$ev->event_date->format('F d, Y')}";
+        }
+        $lines[] = '';
+    }
+
+    if ($faqs->isNotEmpty()) {
+        $lines[] = '## Frequently Asked Questions';
+        foreach ($faqs as $faq) {
+            $lines[] = "### {$faq->question}";
+            $lines[] = trim(strip_tags($faq->answer));
+            $lines[] = '';
+        }
+    }
+
+    return response(implode("\n", $lines), 200)
+        ->header('Content-Type', 'text/plain; charset=UTF-8');
+})->name('llms.txt');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
@@ -81,9 +184,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('testimonials', AdminTestimonialController::class)->except(['show']);
         Route::patch('testimonials/{testimonial}/toggle-active', [AdminTestimonialController::class, 'toggleActive'])->name('testimonials.toggle-active');
 
-        Route::put('pricing-plans/meta-rates', [AdminPricingPlanController::class, 'updateMetaRates'])->name('pricing-plans.meta-rates.update');
-        Route::resource('pricing-plans', AdminPricingPlanController::class)->except(['show']);
-        Route::patch('pricing-plans/{pricingPlan}/toggle-active', [AdminPricingPlanController::class, 'toggleActive'])->name('pricing-plans.toggle-active');
+        Route::get('pricing-plans', [AdminPricingPlanController::class, 'index'])->name('pricing-plans.index');
+        Route::put('pricing-plans/source', [AdminPricingPlanController::class, 'updateSource'])->name('pricing-plans.source.update');
 
         Route::get('inquiries', [AdminContactInquiryController::class, 'index'])->name('inquiries.index');
         Route::patch('inquiries/{inquiry}/status', [AdminContactInquiryController::class, 'updateStatus'])->name('inquiries.status');
@@ -98,6 +200,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('general-settings', [AdminSiteSettingController::class, 'edit'])->name('general-settings.edit');
         Route::put('general-settings', [AdminSiteSettingController::class, 'update'])->name('general-settings.update');
 
+        Route::get('crm-webhook', [\App\Http\Controllers\Admin\CrmWebhookController::class, 'edit'])->name('crm-webhook.edit');
+        Route::put('crm-webhook', [\App\Http\Controllers\Admin\CrmWebhookController::class, 'update'])->name('crm-webhook.update');
+        Route::post('crm-webhook/test', [\App\Http\Controllers\Admin\CrmWebhookController::class, 'test'])->name('crm-webhook.test');
+
+        Route::resource('page-seos', AdminPageSeoController::class)->except(['show']);
+        Route::patch('page-seos/{pageSeo}/toggle-active', [AdminPageSeoController::class, 'toggleActive'])->name('page-seos.toggle-active');
+
         Route::resource('faqs', AdminFaqController::class)->except(['show']);
         Route::patch('faqs/{faq}/toggle-active', [AdminFaqController::class, 'toggleActive'])->name('faqs.toggle-active');
         Route::patch('faqs/{faq}/toggle-home', [AdminFaqController::class, 'toggleHome'])->name('faqs.toggle-home');
@@ -109,6 +218,35 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('events/{event}/toggle-active', [AdminEventController::class, 'toggleActive'])->name('events.toggle-active');
 
         Route::resource('users', AdminUserController::class)->except(['show']);
+
+        Route::get('visitors', [AdminSiteVisitController::class, 'index'])->name('visitors.index');
+        Route::delete('visitors/{visit}', [AdminSiteVisitController::class, 'destroy'])->name('visitors.destroy');
+
+        Route::post('bulk-action', [\App\Http\Controllers\Admin\BulkActionController::class, 'handle'])->name('bulk-action');
+
+        Route::get('clear-cache', function (Request $request) {
+            \Illuminate\Support\Facades\Artisan::call('optimize:clear');
+
+            $message = 'All caches (config, routes, views, events, cache) cleared successfully.';
+            $referer = (string) $request->headers->get('referer', '');
+
+            if ($referer !== '' && str_contains($referer, '/admin')) {
+                return back()->with('status', $message);
+            }
+
+            return response(
+                '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Cache Cleared | 247Marketing</title>'
+                . '<style>body{font-family:system-ui,-apple-system,sans-serif;background:#f4fbf7;color:#003b52;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:16px}'
+                . '.card{background:#fff;border:1px solid #d2f6e5;border-radius:16px;padding:32px;max-width:460px;text-align:center;box-shadow:0 12px 32px rgba(0,59,82,0.06)}'
+                . '.badge{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;background:#e9f8ef;color:#068245;font-size:24px;margin-bottom:14px}'
+                . 'h1{font-size:22px;margin:0 0 8px}p{font-size:14px;color:#2e5e71;margin:0 0 22px;line-height:1.6}'
+                . 'a{display:inline-block;background:#068245;color:#fff;text-decoration:none;padding:10px 20px;border-radius:10px;font-size:13.5px;font-weight:600}'
+                . 'a:hover{background:#056d39}</style></head><body>'
+                . '<div class="card"><div class="badge">&#10003;</div><h1>Cache Cleared!</h1><p>' . e($message) . '</p>'
+                . '<a href="' . e(route('admin.dashboard')) . '">&larr; Back to Admin Dashboard</a></div></body></html>',
+                200
+            )->header('Content-Type', 'text/html; charset=UTF-8');
+        })->name('cache.clear');
     });
 });
 
@@ -275,15 +413,27 @@ Route::get('/contact', function () {
 })->name('contact.show');
 
 Route::post('/contact', function (Request $request) {
+    // Silent honeypot trap for automated spam bots
+    if (filled($request->input('website_url'))) {
+        return back()->with('contact_success', 'Thank you! Our team will reach out within one business day.');
+    }
+
     $validated = $request->validate([
         'topic' => ['nullable', 'string', 'max:100'],
         'name' => ['required', 'string', 'max:120'],
         'phone' => ['required', 'string', 'max:30'],
         'email' => ['nullable', 'email', 'max:150'],
         'message' => ['nullable', 'string', 'max:2000'],
+        'captcha_answer' => ['required', 'integer'],
     ]);
 
-    \App\Models\ContactInquiry::create([
+    if (! \App\Support\FormCaptcha::verify('contact', $validated['captcha_answer'])) {
+        return back()
+            ->withInput()
+            ->withErrors(['captcha_answer' => 'Incorrect security answer. Please solve the new math question and try again.']);
+    }
+
+    $inquiry = \App\Models\ContactInquiry::create([
         'topic' => $validated['topic'] ?? null,
         'name' => $validated['name'],
         'phone' => $validated['phone'],
@@ -293,17 +443,42 @@ Route::post('/contact', function (Request $request) {
         'ip_address' => $request->ip(),
     ]);
 
+    \App\Services\CrmWebhookService::send($inquiry, 'Contact Form');
+
     return back()->with('contact_success', 'Thank you, ' . $validated['name'] . '! Our team will reach out within one business day.');
-})->name('contact.submit');
+})->middleware('throttle:5,1')->name('contact.submit');
 
 Route::post('/promo-popup/submit', function (Request $request) {
-    $validated = $request->validate([
+    // Silent honeypot trap for automated spam bots
+    if (filled($request->input('website_url'))) {
+        return response()->json(['ok' => true]);
+    }
+
+    $validator = \Illuminate\Support\Facades\Validator::make($request->all(), [
         'name' => ['required', 'string', 'max:120'],
         'phone' => ['required', 'string', 'max:30'],
         'message' => ['nullable', 'string', 'max:2000'],
+        'captcha_answer' => ['required', 'integer'],
     ]);
 
-    \App\Models\ContactInquiry::create([
+    if ($validator->fails()) {
+        return response()->json([
+            'message' => $validator->errors()->first(),
+            'errors' => $validator->errors(),
+            'captcha_question' => \App\Support\FormCaptcha::challenge('promo')['question'],
+        ], 422);
+    }
+
+    $validated = $validator->validated();
+
+    if (! \App\Support\FormCaptcha::verify('promo', $validated['captcha_answer'])) {
+        return response()->json([
+            'message' => 'Incorrect security answer. Please solve the new math question.',
+            'captcha_question' => \App\Support\FormCaptcha::challenge('promo')['question'],
+        ], 422);
+    }
+
+    $inquiry = \App\Models\ContactInquiry::create([
         'topic' => 'Promo Popup',
         'name' => $validated['name'],
         'phone' => $validated['phone'],
@@ -312,8 +487,10 @@ Route::post('/promo-popup/submit', function (Request $request) {
         'ip_address' => $request->ip(),
     ]);
 
+    \App\Services\CrmWebhookService::send($inquiry, 'Promo Popup');
+
     return response()->json(['ok' => true]);
-})->name('promo-popup.submit');
+})->middleware('throttle:5,1')->name('promo-popup.submit');
 
 Route::post('/track-visit', function (Request $request) {
     $ua = $request->userAgent();
@@ -329,12 +506,31 @@ Route::post('/track-visit', function (Request $request) {
     }
 
     $today = now()->toDateString();
-    $visitorHash = hash('sha256', ($request->ip() ?? '0.0.0.0') . '|' . $ua . '|' . $today);
+    $ip = $request->ip();
+    $visitorHash = hash('sha256', ($ip ?? '0.0.0.0') . '|' . $ua . '|' . $today);
+    $limitedPath = \Illuminate\Support\Str::limit($path, 255, '');
+
+    // Prevent duplicate entries when the same user opens the same page multiple times on the same day
+    $existing = \App\Models\SiteVisit::where('visit_date', $today)
+        ->where('visitor_hash', $visitorHash)
+        ->where('path', $limitedPath)
+        ->first();
+
+    if ($existing) {
+        $existing->touch();
+
+        return response()->json(['tracked' => false, 'duplicate' => true]);
+    }
+
+    $location = \App\Models\SiteVisit::lookupLocation($ip);
 
     \App\Models\SiteVisit::create([
         'visit_date' => $today,
         'visitor_hash' => $visitorHash,
-        'path' => \Illuminate\Support\Str::limit($path, 255, ''),
+        'ip_address' => $ip,
+        'country' => $location['country'],
+        'city' => $location['city'],
+        'path' => $limitedPath,
         'referrer' => \Illuminate\Support\Str::limit((string) $request->input('referrer', ''), 255, '') ?: null,
         'device_type' => \App\Models\SiteVisit::detectDevice($ua),
     ]);

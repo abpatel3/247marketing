@@ -3,12 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 
 class SiteVisit extends Model
 {
     protected $fillable = [
         'visit_date',
         'visitor_hash',
+        'ip_address',
+        'country',
+        'city',
         'path',
         'referrer',
         'device_type',
@@ -45,5 +50,46 @@ class SiteVisit extends Model
         }
 
         return 'desktop';
+    }
+
+    /**
+     * @return array{country: ?string, city: ?string}
+     */
+    public static function lookupLocation(?string $ip): array
+    {
+        if (! $ip || ! filter_var($ip, FILTER_VALIDATE_IP)) {
+            return ['country' => null, 'city' => null];
+        }
+
+        // Localhost / private LAN IP
+        if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            return ['country' => 'Localhost', 'city' => 'Local Network'];
+        }
+
+        return Cache::remember('geo_ip_' . $ip, now()->addDays(30), function () use ($ip): array {
+            try {
+                $response = Http::timeout(1.5)->get("http://ip-api.com/json/{$ip}", [
+                    'fields' => 'status,country,city',
+                ]);
+
+                if ($response->ok() && $response->json('status') === 'success') {
+                    return [
+                        'country' => $response->json('country') ?: null,
+                        'city' => $response->json('city') ?: null,
+                    ];
+                }
+            } catch (\Throwable) {
+                // Fail silently so visit tracking never blocks
+            }
+
+            return ['country' => null, 'city' => null];
+        });
+    }
+
+    public function getLocationLabelAttribute(): string
+    {
+        $parts = array_filter([$this->city, $this->country]);
+
+        return $parts ? implode(', ', $parts) : 'Unknown';
     }
 }

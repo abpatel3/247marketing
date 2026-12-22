@@ -28,7 +28,7 @@ class EventController extends Controller
             ->when(in_array($type, ['upcoming', 'past'], true), fn ($q) => $q->where('status_type', $type))
             ->orderBy('sort_order')
             ->orderBy('event_date')
-            ->paginate(20)
+            ->paginate(15)
             ->withQueryString();
 
         $stats = [

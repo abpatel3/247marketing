@@ -31,7 +31,7 @@
             @endphp
             <div data-aos="fade-up" data-aos-delay="200" class="mt-7 flex flex-wrap items-center justify-center gap-3">
                 <a href="{{ $heroSettings->start_trial_url }}" class="inline-flex h-11.5 min-w-39 items-center justify-center gap-1.5 rounded-[14px] bg-brand-dark-green px-5 text-[14px] font-bold text-white shadow-elevation-md hover:bg-[#056d39] transition-all hover:-translate-y-0.5">
-                    <span>Start Free Trial</span>
+                    <span>Get Started</span>
                     <img src="{{ asset('assets/figma/0f81c23e-0e16-465e-a0ca-348941ef7297.svg') }}" alt="" class="size-4.25">
                 </a>
                 <a href="{{ $heroSettings->book_demo_url }}" class="inline-flex h-11.5 min-w-39 items-center justify-center gap-1.5 rounded-[14px] bg-white px-5 text-[14px] font-bold text-black shadow-elevation-md border border-brand-border/70 hover:bg-brand-mint transition-all hover:-translate-y-0.5">

@@ -29,7 +29,7 @@ class CaseStudyController extends Controller
             ->when($status === 'inactive', fn ($q) => $q->where('is_active', false))
             ->orderBy('sort_order')
             ->orderBy('id')
-            ->paginate(20)
+            ->paginate(15)
             ->withQueryString();
 
         $stats = [

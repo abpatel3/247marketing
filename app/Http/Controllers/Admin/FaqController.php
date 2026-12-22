@@ -26,7 +26,7 @@ class FaqController extends Controller
             ->when($filter === 'hidden', fn ($q) => $q->where('is_active', false))
             ->orderBy('sort_order')
             ->orderBy('id')
-            ->paginate(20)
+            ->paginate(15)
             ->withQueryString();
 
         $stats = [

@@ -46,11 +46,14 @@
         </form>
     </div>
 
+    @include('admin.partials.bulk-bar', ['resource' => 'faqs', 'actions' => ['activate' => 'Set Active', 'hide' => 'Hide', 'delete' => 'Delete Selected']])
+
     <div class="overflow-hidden rounded-xl border border-brand-border bg-white shadow-[0_2px_12px_rgba(0,59,82,0.03)]">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-[13px]">
                 <thead class="border-b border-brand-border bg-brand-mint text-[12.5px] font-bold text-brand-navy">
                     <tr>
+                        <th class="px-4 py-3 w-10"><input type="checkbox" class="bulk-select-all h-4 w-4 rounded border-brand-border accent-brand-dark-green cursor-pointer" aria-label="Select all"></th>
                         <th class="px-4 py-3 w-16">Order</th>
                         <th class="px-4 py-3 w-36">Category</th>
                         <th class="px-4 py-3">Question &amp; Answer</th>
@@ -62,6 +65,7 @@
                 <tbody class="divide-y divide-brand-border/70">
                     @forelse ($faqs as $faq)
                         <tr class="hover:bg-[#f6fbf9]/70 transition-colors align-top">
+                            <td class="px-4 py-3"><input type="checkbox" value="{{ $faq->getRouteKey() }}" class="bulk-row-check h-4 w-4 rounded border-brand-border accent-brand-dark-green cursor-pointer" aria-label="Select row"></td>
                             <td class="px-4 py-3 font-bold text-brand-navy">#{{ $faq->sort_order }}</td>
                             <td class="px-4 py-3">
                                 <span class="inline-flex rounded-full bg-[#eef5f8] px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-brand-navy">
@@ -94,7 +98,7 @@
                             </td>
                             <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
                                 <a href="{{ route('admin.faqs.edit', $faq) }}" class="text-xs font-semibold text-brand-dark-green hover:underline">Edit</a>
-                                <form method="POST" action="{{ route('admin.faqs.destroy', $faq) }}" class="inline" onsubmit="return confirm('Delete this FAQ?');">
+                                <form method="POST" action="{{ route('admin.faqs.destroy', $faq) }}" class="inline" data-confirm="Delete this FAQ?" data-confirm-title="Delete FAQ" data-confirm-btn="Delete">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-xs font-semibold text-red-600 hover:underline cursor-pointer">Delete</button>
@@ -103,7 +107,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-4 py-8 text-center text-sm text-brand-navy-muted">
+                            <td colspan="7" class="px-4 py-8 text-center text-sm text-brand-navy-muted">
                                 No FAQs found.
                             </td>
                         </tr>
@@ -113,7 +117,5 @@
         </div>
     </div>
 
-    <div class="mt-4">
-        {{ $faqs->links() }}
-    </div>
+    @include('admin.partials.pagination', ['paginator' => $faqs])
 @endsection

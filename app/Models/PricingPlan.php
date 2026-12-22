@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasEncryptedRouteKey;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class PricingPlan extends Model
 {
+    use HasEncryptedRouteKey;
     protected $fillable = [
         'name',
         'billing_cycle',

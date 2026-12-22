@@ -49,7 +49,7 @@ class BlogController extends Controller
             });
         }
 
-        $blogs = $query->paginate(12)->withQueryString();
+        $blogs = $query->paginate(15)->withQueryString();
 
         return view('admin.blogs.index', [
             'blogs' => $blogs,

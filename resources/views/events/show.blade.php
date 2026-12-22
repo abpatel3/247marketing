@@ -5,9 +5,6 @@
 
 @push('head')
     <meta name="robots" content="{{ $event->robots ?: 'index, follow' }}">
-    @if ($event->meta_keywords)
-        <meta name="keywords" content="{{ $event->meta_keywords }}">
-    @endif
     <link rel="canonical" href="{{ $event->canonical_url ?: route('events.detail', $event->slug) }}">
     <meta property="og:type" content="article">
     <meta property="og:title" content="{{ $event->meta_title ?: $event->title }}">

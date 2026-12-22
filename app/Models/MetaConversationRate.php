@@ -18,7 +18,7 @@ class MetaConversationRate extends Model
     {
         return static::firstOrCreate([], [
             'title' => 'META CONVERSATION RATES',
-            'subtitle' => 'Marketing, Utility & Authentication – Additional Charges Applicable.',
+            'subtitle' => 'Standard direct Meta billing rates apply per conversation',
             'authentication_rate' => '₹0.12',
             'utility_rate' => '₹0.12',
             'marketing_rate' => '₹0.87',

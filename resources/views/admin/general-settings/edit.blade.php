@@ -7,7 +7,7 @@
         <div>
             <h1 class="text-[22px] font-bold text-brand-navy">General Details</h1>
             <p class="text-xs text-brand-navy-muted mt-0.5">
-                Manage header Login/Register links, Book a Demo &amp; Start Free Trial links, and your public contact email, phone number, and address.
+                Manage header Login/Register links, Book a Demo &amp; Get Started links, and your public contact email, phone number, and address.
             </p>
         </div>
     </div>
@@ -35,7 +35,7 @@
                     @error('register_url')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wide text-brand-navy mb-1.5">Start Free Trial Link</label>
+                    <label class="block text-xs font-bold uppercase tracking-wide text-brand-navy mb-1.5">Get Started Link</label>
                     <input type="text" name="start_trial_url" value="{{ old('start_trial_url', $settings->start_trial_url) }}" required placeholder="/contact or https://..." class="w-full rounded-lg border border-brand-border px-3 py-2 text-sm text-brand-navy focus:border-brand-dark-green focus:outline-none">
                     @error('start_trial_url')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                 </div>

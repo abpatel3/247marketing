@@ -138,15 +138,20 @@
                 </span>
             </div>
 
-            <div class="inline-flex items-center rounded-lg border border-brand-border bg-white p-0.5 text-xs font-semibold">
-                @foreach ([7 => '7 Days', 14 => '14 Days', 30 => '30 Days'] as $dOpt => $dLabel)
-                    <a
-                        href="{{ route('admin.dashboard', ['days' => $dOpt]) }}"
-                        class="rounded-md px-3 py-1 transition-colors {{ $days === $dOpt ? 'bg-brand-dark-green text-white' : 'text-brand-navy hover:bg-[#f6fbf9]' }}"
-                    >
-                        {{ $dLabel }}
-                    </a>
-                @endforeach
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="{{ route('admin.visitors.index') }}" class="rounded-lg border border-brand-dark-green bg-white px-3 py-1 text-xs font-semibold text-brand-dark-green hover:bg-brand-dark-green hover:text-white transition-colors">
+                    View IP Logs &rarr;
+                </a>
+                <div class="inline-flex items-center rounded-lg border border-brand-border bg-white p-0.5 text-xs font-semibold">
+                    @foreach ([7 => '7 Days', 14 => '14 Days', 30 => '30 Days'] as $dOpt => $dLabel)
+                        <a
+                            href="{{ route('admin.dashboard', ['days' => $dOpt]) }}"
+                            class="rounded-md px-3 py-1 transition-colors {{ $days === $dOpt ? 'bg-brand-dark-green text-white' : 'text-brand-navy hover:bg-[#f6fbf9]' }}"
+                        >
+                            {{ $dLabel }}
+                        </a>
+                    @endforeach
+                </div>
             </div>
         </div>
 

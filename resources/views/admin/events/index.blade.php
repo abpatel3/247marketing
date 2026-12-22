@@ -42,11 +42,14 @@
         </form>
     </div>
 
+    @include('admin.partials.bulk-bar', ['resource' => 'events', 'actions' => ['activate' => 'Set Active', 'hide' => 'Hide', 'delete' => 'Delete Selected']])
+
     <div class="overflow-hidden rounded-xl border border-brand-border bg-white shadow-[0_2px_12px_rgba(0,59,82,0.03)]">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-[13px]">
                 <thead class="border-b border-brand-border bg-brand-mint text-[12.5px] font-semibold text-brand-navy">
                     <tr>
+                        <th class="px-4 py-3 w-10"><input type="checkbox" class="bulk-select-all h-4 w-4 rounded border-brand-border accent-brand-dark-green cursor-pointer" aria-label="Select all"></th>
                         <th class="px-4 py-3 w-28">Date</th>
                         <th class="px-4 py-3">Event</th>
                         <th class="px-4 py-3 w-28">Type</th>
@@ -57,6 +60,7 @@
                 <tbody class="divide-y divide-brand-border/70">
                     @forelse ($events as $event)
                         <tr class="hover:bg-[#f6fbf9]/70 transition-colors">
+                            <td class="px-4 py-3"><input type="checkbox" value="{{ $event->getRouteKey() }}" class="bulk-row-check h-4 w-4 rounded border-brand-border accent-brand-dark-green cursor-pointer" aria-label="Select row"></td>
                             <td class="px-4 py-3 text-xs font-semibold text-brand-navy whitespace-nowrap">
                                 {{ $event->event_date->format('d M Y') }}
                             </td>
@@ -84,7 +88,7 @@
                             </td>
                             <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
                                 <a href="{{ route('admin.events.edit', $event) }}" class="text-xs font-semibold text-brand-dark-green hover:underline">Edit</a>
-                                <form method="POST" action="{{ route('admin.events.destroy', $event) }}" class="inline" onsubmit="return confirm('Delete this event?');">
+                                <form method="POST" action="{{ route('admin.events.destroy', $event) }}" class="inline" data-confirm="Delete this event?" data-confirm-title="Delete Event" data-confirm-btn="Delete">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-xs font-semibold text-red-600 hover:underline cursor-pointer">Delete</button>
@@ -93,7 +97,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-4 py-8 text-center text-sm text-brand-navy-muted">
+                            <td colspan="6" class="px-4 py-8 text-center text-sm text-brand-navy-muted">
                                 No events found.
                             </td>
                         </tr>
@@ -103,7 +107,5 @@
         </div>
     </div>
 
-    <div class="mt-4">
-        {{ $events->links() }}
-    </div>
+    @include('admin.partials.pagination', ['paginator' => $events])
 @endsection

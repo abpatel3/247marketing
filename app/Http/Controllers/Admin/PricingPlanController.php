@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\MetaConversationRate;
 use App\Models\PricingPlan;
+use App\Models\SiteSetting;
+use App\Services\PricingApiService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -15,27 +17,55 @@ class PricingPlanController extends Controller
     {
         $search = trim((string) $request->query('q', ''));
         $billing = (string) $request->query('billing', '');
+        $forceRefresh = $request->boolean('refresh');
 
-        $plans = PricingPlan::query()
-            ->when($search !== '', fn ($q) => $q->where(function ($sub) use ($search) {
-                $sub->where('name', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%");
-            }))
-            ->when(in_array($billing, ['annual', 'monthly'], true), fn ($q) => $q->where('billing_cycle', $billing))
-            ->orderBy('sort_order')
-            ->orderBy('id')
-            ->paginate(20)
-            ->withQueryString();
+        $settings = SiteSetting::current();
+        $pricingApiUrl = $settings->pricing_api_url ?: PricingApiService::DEFAULT_URL;
+        $resolved = PricingApiService::resolve($forceRefresh);
 
+        $allPlans = $resolved['plans'];
         $stats = [
-            'total' => PricingPlan::count(),
-            'annual' => PricingPlan::where('billing_cycle', 'annual')->count(),
-            'monthly' => PricingPlan::where('billing_cycle', 'monthly')->count(),
+            'total' => $allPlans->count(),
+            'annual' => $allPlans->where('billing_cycle', 'annual')->count(),
+            'monthly' => $allPlans->where('billing_cycle', 'monthly')->count(),
         ];
 
-        $metaRates = MetaConversationRate::current();
+        $plans = $allPlans
+            ->when($billing !== '' && in_array($billing, ['annual', 'monthly'], true), fn ($col) => $col->where('billing_cycle', $billing))
+            ->when($search !== '', fn ($col) => $col->filter(function ($plan) use ($search) {
+                $needle = mb_strtolower($search);
 
-        return view('admin.pricing-plans.index', compact('plans', 'stats', 'search', 'billing', 'metaRates'));
+                return str_contains(mb_strtolower((string) $plan->name), $needle)
+                    || str_contains(mb_strtolower((string) $plan->description), $needle);
+            }))
+            ->values();
+
+        $metaRates = $resolved['metaRates'];
+        $apiError = $resolved['apiError'];
+
+        return view('admin.pricing-plans.index', compact('plans', 'stats', 'search', 'billing', 'metaRates', 'pricingApiUrl', 'apiError'));
+    }
+
+    public function updateSource(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'pricing_api_url' => ['required', 'url', 'max:500'],
+        ]);
+
+        $settings = SiteSetting::current();
+        $settings->update([
+            'pricing_source' => 'api',
+            'pricing_api_url' => trim($validated['pricing_api_url']),
+        ]);
+
+        SiteSetting::flushCache();
+        $fetched = PricingApiService::fetchFromApi($validated['pricing_api_url'], true);
+
+        if ($fetched === null) {
+            return back()->with('status', 'API URL saved, but could not reach API right now.');
+        }
+
+        return back()->with('status', 'Pricing synced from API (' . $fetched['plans']->count() . ' plans loaded).');
     }
 
     public function updateMetaRates(Request $request): RedirectResponse

@@ -423,7 +423,7 @@
     </form>
 
     @if ($isEdit)
-        <form id="delete-post-form" method="POST" action="{{ route('admin.blogs.destroy', $blog) }}" onsubmit="return confirm('Permanently delete this post?');">@csrf @method('DELETE')</form>
+        <form id="delete-post-form" method="POST" action="{{ route('admin.blogs.destroy', $blog) }}" data-confirm="Permanently delete this post?" data-confirm-title="Delete Blog Post" data-confirm-btn="Delete">@csrf @method('DELETE')</form>
     @endif
 
     @vite('resources/js/admin-editor.js')

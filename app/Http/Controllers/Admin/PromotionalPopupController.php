@@ -32,8 +32,9 @@ class PromotionalPopupController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            AssetUpload::delete($popup->image_path);
+            $oldPath = $popup->image_path;
             $data['image_path'] = AssetUpload::save($request->file('image'), 'popups');
+            AssetUpload::delete($oldPath);
         }
 
         $data['is_active'] = $request->boolean('is_active');

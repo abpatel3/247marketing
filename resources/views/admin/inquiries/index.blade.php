@@ -46,11 +46,14 @@
         </form>
     </div>
 
+    @include('admin.partials.bulk-bar', ['resource' => 'inquiries', 'actions' => ['mark_new' => 'Mark as New', 'mark_contacted' => 'Mark as Contacted', 'mark_resolved' => 'Mark as Resolved', 'delete' => 'Delete Selected']])
+
     <div class="overflow-hidden rounded-xl border border-brand-border bg-white shadow-[0_2px_12px_rgba(0,59,82,0.03)]">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-[13px]">
                 <thead class="border-b border-brand-border bg-brand-mint text-[12.5px] font-bold text-brand-navy">
                     <tr>
+                        <th class="px-4 py-3 w-10"><input type="checkbox" class="bulk-select-all h-4 w-4 rounded border-brand-border accent-brand-dark-green cursor-pointer" aria-label="Select all"></th>
                         <th class="px-4 py-3 w-36">Date</th>
                         <th class="px-4 py-3">Contact Details</th>
                         <th class="px-4 py-3">Topic</th>
@@ -62,6 +65,7 @@
                 <tbody class="divide-y divide-brand-border/70">
                     @forelse ($inquiries as $inquiry)
                         <tr class="hover:bg-[#f6fbf9]/70 transition-colors align-top">
+                            <td class="px-4 py-3"><input type="checkbox" value="{{ $inquiry->getRouteKey() }}" class="bulk-row-check h-4 w-4 rounded border-brand-border accent-brand-dark-green cursor-pointer" aria-label="Select row"></td>
                             <td class="px-4 py-3 text-xs text-brand-navy-muted whitespace-nowrap">
                                 {{ $inquiry->created_at->format('d M Y') }}<br>
                                 <span class="text-[11px] opacity-75">{{ $inquiry->created_at->format('h:i A') }}</span>
@@ -80,6 +84,15 @@
                                     </span>
                                 @else
                                     <span class="text-xs text-brand-navy-muted">—</span>
+                                @endif
+                                @if ($inquiry->crm_status === 'sent')
+                                    <div class="mt-1">
+                                        <span class="inline-flex rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200" title="{{ $inquiry->crm_response }}">CRM: Sent</span>
+                                    </div>
+                                @elseif ($inquiry->crm_status === 'failed')
+                                    <div class="mt-1">
+                                        <span class="inline-flex rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-bold text-red-700 border border-red-200" title="{{ $inquiry->crm_response }}">CRM: Failed</span>
+                                    </div>
                                 @endif
                             </td>
                             <td class="px-4 py-3 text-xs leading-relaxed text-brand-navy max-w-md whitespace-pre-line">
@@ -101,7 +114,7 @@
                                 </form>
                             </td>
                             <td class="px-4 py-3 text-right whitespace-nowrap">
-                                <form method="POST" action="{{ route('admin.inquiries.destroy', $inquiry) }}" class="inline" onsubmit="return confirm('Delete this inquiry?');">
+                                <form method="POST" action="{{ route('admin.inquiries.destroy', $inquiry) }}" class="inline" data-confirm="Are you sure you want to permanently delete this inquiry?" data-confirm-title="Delete Inquiry" data-confirm-btn="Delete">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-xs font-semibold text-red-600 hover:underline cursor-pointer">Delete</button>
@@ -110,7 +123,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-4 py-8 text-center text-sm text-brand-navy-muted">
+                            <td colspan="7" class="px-4 py-8 text-center text-sm text-brand-navy-muted">
                                 No contact inquiries yet. Submissions from the Contact Us page will appear here.
                             </td>
                         </tr>
@@ -120,7 +133,5 @@
         </div>
     </div>
 
-    <div class="mt-4">
-        {{ $inquiries->links() }}
-    </div>
+    @include('admin.partials.pagination', ['paginator' => $inquiries])
 @endsection

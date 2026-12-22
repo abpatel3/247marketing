@@ -54,11 +54,14 @@
     </div>
 
     {{-- Posts Table --}}
+    @include('admin.partials.bulk-bar', ['resource' => 'blogs', 'actions' => ['publish' => 'Publish', 'draft' => 'Move to Draft', 'delete' => 'Delete Selected']])
+
     <div class="overflow-hidden rounded-xl border border-brand-border bg-white shadow-[0_2px_12px_rgba(0,59,82,0.03)]">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-[13px]">
                 <thead class="border-b border-brand-border bg-brand-mint text-[12.5px] font-bold text-brand-navy">
                     <tr>
+                        <th class="px-4 py-3 w-10"><input type="checkbox" class="bulk-select-all h-4 w-4 rounded border-brand-border accent-brand-dark-green cursor-pointer" aria-label="Select all"></th>
                         <th class="px-4 py-3">Title</th>
                         <th class="px-4 py-3">Categories</th>
                         <th class="px-4 py-3">Read Time</th>
@@ -68,6 +71,7 @@
                 <tbody class="divide-y divide-[#eef2f4]">
                     @forelse ($blogs as $index => $blog)
                         <tr class="group {{ $index % 2 === 0 ? 'bg-white' : 'bg-[#f9fcfb]' }} hover:bg-[#eefaf3]/70 transition-colors">
+                            <td class="px-4 py-3.5 align-top"><input type="checkbox" value="{{ $blog->getRouteKey() }}" class="bulk-row-check mt-1 h-4 w-4 rounded border-brand-border accent-brand-dark-green cursor-pointer" aria-label="Select row"></td>
                             <td class="px-4 py-3.5 align-top">
                                 <div class="flex items-start gap-3">
                                     <img src="{{ $blog->image_url }}" alt="{{ $blog->title }}" class="mt-0.5 h-11 w-16 shrink-0 rounded-lg border border-brand-border object-cover">
@@ -102,7 +106,7 @@
                                                 <a href="{{ route('blog.show', $blog->slug) }}" target="_blank" class="font-medium text-brand-dark-green hover:underline">View</a>
                                             @endif
                                             <span class="text-brand-border">|</span>
-                                            <form method="POST" action="{{ route('admin.blogs.destroy', $blog) }}" class="inline" onsubmit="return confirm('Permanently delete this post?');">
+                                            <form method="POST" action="{{ route('admin.blogs.destroy', $blog) }}" class="inline" data-confirm="Permanently delete this post?" data-confirm-title="Delete Blog Post" data-confirm-btn="Delete">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="font-medium text-red-600 hover:underline cursor-pointer">Trash</button>
@@ -126,7 +130,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="px-4 py-10 text-center text-brand-navy-muted">
+                            <td colspan="5" class="px-4 py-10 text-center text-brand-navy-muted">
                                 No posts found. <a href="{{ route('admin.blogs.create') }}" class="font-semibold text-brand-dark-green hover:underline">Add your first post</a>.
                             </td>
                         </tr>
@@ -135,10 +139,7 @@
             </table>
         </div>
 
-        @if ($blogs->hasPages())
-            <div class="border-t border-brand-border bg-white px-4 py-3">
-                {{ $blogs->links() }}
-            </div>
-        @endif
     </div>
+
+    @include('admin.partials.pagination', ['paginator' => $blogs])
 @endsection

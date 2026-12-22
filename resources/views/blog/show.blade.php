@@ -6,9 +6,6 @@
 @push('head')
     <link rel="canonical" href="{{ $article->effective_canonical_url }}">
     <meta name="robots" content="{{ $article->robots ?: 'index, follow' }}">
-    @if ($article->meta_keywords || $article->focus_keyword)
-        <meta name="keywords" content="{{ collect([$article->focus_keyword, $article->meta_keywords])->filter()->implode(', ') }}">
-    @endif
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="247Marketing">

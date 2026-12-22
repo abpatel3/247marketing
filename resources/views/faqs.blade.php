@@ -118,7 +118,7 @@
 
         <div class="flex flex-wrap items-center gap-3 shrink-0">
             <a href="{{ route('contact.show') }}" class="inline-flex h-11 items-center justify-center rounded-xl bg-white px-5 text-[14px] font-bold text-brand-navy hover:bg-brand-mint transition-colors">
-                Start Free Trial
+                Get Started
             </a>
             <a href="{{ route('contact.show') }}" class="inline-flex h-11 items-center justify-center rounded-xl border border-white/35 bg-white/15 px-5 text-[14px] font-bold text-white hover:bg-white/25 transition-colors">
                 Book Free Demo

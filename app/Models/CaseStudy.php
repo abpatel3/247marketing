@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasEncryptedRouteKey;
+use App\Support\AssetUpload;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class CaseStudy extends Model
 {
+    use HasEncryptedRouteKey;
     protected $fillable = [
         'slug',
         'badge',
@@ -60,6 +63,6 @@ class CaseStudy extends Model
             return asset($this->hero_image);
         }
 
-        return asset('storage/' . ltrim($this->hero_image, '/'));
+        return AssetUpload::url($this->hero_image);
     }
 }

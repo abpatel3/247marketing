@@ -8,7 +8,7 @@
             {{-- Header --}}
             <div class="pb-7 mb-9 border-b border-brand-border" data-aos="fade-up">
                 <h1 class="text-[36px] sm:text-[42px] font-bold tracking-[-0.02em] text-brand-navy leading-[1.15]">
-                    Terms &amp; Conditions
+                    247Marketing Terms &amp; Conditions
                 </h1>
                 <div class="mt-4 flex flex-wrap items-center gap-2.5 text-[12.5px] font-medium text-brand-navy-muted">
                     <span class="inline-flex items-center rounded-full bg-white border border-brand-border px-3.5 py-1">

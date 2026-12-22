@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasEncryptedRouteKey;
+use App\Support\AssetUpload;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class Testimonial extends Model
 {
+    use HasEncryptedRouteKey;
     protected $fillable = [
         'name',
         'role',
@@ -33,6 +36,6 @@ class Testimonial extends Model
             return asset($this->image_path);
         }
 
-        return asset('storage/' . ltrim($this->image_path, '/'));
+        return AssetUpload::url($this->image_path);
     }
 }

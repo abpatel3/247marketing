@@ -15,7 +15,13 @@ class AssetUpload
         $relativeDir = 'assets/uploads/' . $folder;
         $targetDir = public_path($relativeDir);
 
-        File::ensureDirectoryExists($targetDir);
+        if (! File::isDirectory($targetDir)) {
+            File::makeDirectory($targetDir, 0775, true, true);
+        }
+
+        if (! is_writable($targetDir)) {
+            throw new \RuntimeException("Upload directory is not writable: {$relativeDir}. Run: chown -R www:www public/assets/uploads && chmod -R 775 public/assets/uploads");
+        }
 
         $ext = strtolower($file->getClientOriginalExtension() ?: $file->extension() ?: 'bin');
         $filename = Str::random(40) . '.' . $ext;

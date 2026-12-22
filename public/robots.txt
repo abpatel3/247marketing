@@ -1,2 +1,24 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin/
+Disallow: /track-visit
+Disallow: /promo-popup/submit
+
+# Explicitly welcome AI Answer Engine crawlers (AEO)
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://247marketing.in/sitemap.xml

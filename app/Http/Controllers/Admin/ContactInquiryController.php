@@ -25,7 +25,7 @@ class ContactInquiryController extends Controller
             }))
             ->when(in_array($status, ['new', 'contacted', 'resolved'], true), fn ($q) => $q->where('status', $status))
             ->latest()
-            ->paginate(20)
+            ->paginate(15)
             ->withQueryString();
 
         $stats = [

@@ -1,5 +1,6 @@
 @php
     $promoPopup = \App\Models\PromotionalPopup::current();
+    $promoCaptcha = ($promoPopup->is_active && $promoPopup->image_url) ? \App\Support\FormCaptcha::challenge('promo') : null;
 @endphp
 
 @if ($promoPopup->is_active && $promoPopup->image_url)
@@ -46,6 +47,10 @@
                     </div>
 
                     <form id="promo-popup-form" class="mt-5 space-y-3.5">
+                        {{-- Invisible honeypot field for spam bots --}}
+                        <div class="hidden" aria-hidden="true">
+                            <input type="text" name="website_url" tabindex="-1" autocomplete="off">
+                        </div>
                         <div>
                             <label class="block text-xs font-semibold text-brand-navy mb-1">Your Name *</label>
                             <input
@@ -74,6 +79,22 @@
                                 placeholder="Tell us about your requirement..."
                                 class="w-full rounded-xl border border-brand-border bg-[#f8fafb] px-3.5 py-2.5 text-sm text-brand-navy focus:border-brand-green focus:bg-white focus:outline-none"
                             ></textarea>
+                        </div>
+
+                        {{-- Security Math Check (CAPTCHA) --}}
+                        <div class="flex items-center justify-between gap-2.5 rounded-xl border border-brand-border bg-[#f8fafb] px-3.5 py-2.5">
+                            <label for="promo-captcha" class="text-xs font-semibold text-brand-navy">
+                                Security Check: <span id="promo-captcha-question" class="rounded bg-white px-1.5 py-0.5 font-bold text-brand-dark-green border border-brand-border">{{ $promoCaptcha['question'] ?? '' }}</span> = ? *
+                            </label>
+                            <input
+                                id="promo-captcha"
+                                type="number"
+                                name="captcha_answer"
+                                inputmode="numeric"
+                                required
+                                placeholder="Ans"
+                                class="w-20 rounded-lg border border-brand-border bg-white px-2.5 py-1.5 text-center text-xs font-bold text-brand-navy focus:border-brand-green focus:outline-none"
+                            >
                         </div>
 
                         <p id="promo-form-error" class="hidden text-xs font-medium text-red-600"></p>
@@ -261,6 +282,12 @@
 
                     if (!response.ok) {
                         const errData = await response.json().catch(() => ({}));
+                        if (errData.captcha_question) {
+                            const qEl = document.getElementById('promo-captcha-question');
+                            const aEl = document.getElementById('promo-captcha');
+                            if (qEl) qEl.textContent = errData.captcha_question;
+                            if (aEl) aEl.value = '';
+                        }
                         throw new Error(errData.message || 'Please check your details and try again.');
                     }
 

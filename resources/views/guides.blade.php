@@ -54,7 +54,7 @@
     <section class="help-hero-bg -mt-20 pt-36 pb-16 sm:pt-40 sm:pb-20">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 data-aos="fade-up" class="text-[32px] sm:text-[42px] lg:text-[46px] font-bold leading-[1.18] tracking-[-0.02em] text-[#051c22]">
-                <span class="text-brand-dark-green">247Marketing</span> Guides
+                <span class="text-brand-dark-green">247Marketing</span> WhatsApp Guides
             </h1>
             <p data-aos="fade-up" data-aos-delay="40" class="mt-2.5 text-[14.5px] sm:text-[15.5px] font-bold text-[#051c22]">
                 Practical guides for WhatsApp Business API, pricing, templates, and compliance

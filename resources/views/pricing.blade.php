@@ -4,11 +4,9 @@
 
 @section('content')
     @php
-        $plans = \App\Models\PricingPlan::active()
-            ->orderBy('sort_order')
-            ->orderBy('id')
-            ->get();
-        $metaRates = \App\Models\MetaConversationRate::current();
+        $pricingResolved = \App\Services\PricingApiService::resolve();
+        $plans = $pricingResolved['plans'];
+        $metaRates = $pricingResolved['metaRates'];
     @endphp
 
     <section class="py-12 sm:py-16 lg:py-20 bg-white">
@@ -17,7 +15,7 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12" data-aos="fade-up">
                 <div>
                     <h1 class="text-[36px] sm:text-[42px] lg:text-[44px] font-extrabold tracking-[-0.02em] text-brand-navy leading-[1.15]">
-                        Choose your Plan
+                        Choose Your Perfect Plan
                     </h1>
                     <p class="mt-2.5 max-w-97.5 text-[14.5px] leading-[1.6] text-brand-navy-muted">
                         Simple, transparent WhatsApp Business API plans with 0% platform markup on Meta charges.

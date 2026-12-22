@@ -4,19 +4,6 @@
 @section('meta_description', 'Practical strategies on re-engaging stalled leads, automating peak-hour support, and turning WhatsApp conversations into predictable revenue.')
 
 @push('head')
-    <link rel="canonical" href="{{ route('blog.index') }}">
-    <meta name="robots" content="index, follow">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="247Marketing">
-    <meta property="og:title" content="WhatsApp Marketing Playbooks &amp; Growth Insights | 247Marketing">
-    <meta property="og:description" content="Practical strategies on re-engaging stalled leads, automating peak-hour support, and turning WhatsApp conversations into predictable revenue.">
-    <meta property="og:url" content="{{ route('blog.index') }}">
-    @if ($featuredArticle)
-        <meta property="og:image" content="{{ $featuredArticle->image_url }}">
-    @endif
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="WhatsApp Marketing Playbooks &amp; Growth Insights | 247Marketing">
-    <meta name="twitter:description" content="Practical strategies on re-engaging stalled leads, automating peak-hour support, and turning WhatsApp conversations into predictable revenue.">
     <script type="application/ld+json">
         {!! json_encode([
             '@context' => 'https://schema.org',
