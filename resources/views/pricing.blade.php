@@ -86,7 +86,7 @@
                         </div>
 
                         <div class="mt-7">
-                            <a href="{{ $plan->cta_url ?: route('contact.show') }}" class="inline-flex w-full items-center justify-center rounded-full bg-brand-green hover:bg-brand-dark-green px-5 py-3 text-[13px] font-semibold text-white transition-colors">
+                            <a href="{{ $plan->cta_url ?: route('contact.show') }}" class="inline-flex w-full items-center justify-center rounded-full bg-brand-dark-green hover:bg-[#056d39] px-5 py-3 text-[13px] font-semibold text-white transition-colors">
                                 {{ $plan->cta_text ?: 'Get it now' }}
                             </a>
                         </div>

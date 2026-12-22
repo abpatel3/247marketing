@@ -4,7 +4,7 @@
             <!-- Brand & Direct Contact -->
             <div>
                 <a href="{{ url('/') }}" class="inline-flex items-center" aria-label="247Marketing Home">
-                    <img src="{{ asset('assets/247marketing-light.svg') }}" alt="24x7 Marketing" class="h-8.5 w-auto object-contain">
+                    <img src="{{ asset('assets/247marketing-light.svg') }}" alt="24x7 Marketing" class="h-12 sm:h-13 w-auto object-contain">
                 </a>
 
                 <p class="mt-4 text-[14px] leading-5.5 text-white/84">
@@ -21,9 +21,8 @@
 
                 <div class="mt-7">
                     <p class="text-[13px] font-bold text-white/90">Trusted platforms</p>
-                    <div class="mt-3 flex items-center gap-4">
-                        <img src="{{ asset('assets/figma/6acb4555-b533-48be-9190-54eac5bec6ec.png') }}" alt="Meta Business Partner" class="h-14 w-auto object-contain">
-                        <img src="{{ asset('assets/figma/f1b68e7d-0cf4-4ca7-b3ad-336e87e38d01.png') }}" alt="GDPR Certified" class="h-17 w-auto object-contain">
+                    <div class="mt-3 flex items-center">
+                        <img src="{{ asset('assets/footer-trusted-badges.png') }}" alt="Meta Business Partner, GDPR, DPDP Certified" class="h-16 sm:h-18 w-auto max-w-full object-contain">
                     </div>
                 </div>
             </div>

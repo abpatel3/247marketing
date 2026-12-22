@@ -306,7 +306,7 @@
                     <p class="mt-1.5 text-[12px] font-medium text-brand-navy-muted">Markup on Meta Messaging Rates*</p>
                 </div>
                 <div class="rounded-[14px] border border-brand-border bg-[#f7fbf9] p-6 text-center">
-                    <p class="text-[28px] sm:text-[32px] font-extrabold text-brand-dark-green leading-tight">100+</p>
+                    <p class="text-[28px] sm:text-[32px] font-extrabold text-brand-dark-green leading-tight">1,000+</p>
                     <p class="mt-1.5 text-[12px] font-medium text-brand-navy-muted">Businesses Using 247Marketing</p>
                 </div>
                 <div class="rounded-[14px] border border-brand-border bg-[#f7fbf9] p-6 text-center">

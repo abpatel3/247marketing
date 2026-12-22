@@ -53,7 +53,7 @@
         <!-- Metrics Row (Compact & Centered Inside Inner Arc) -->
         <div data-aos="fade-up" data-aos-delay="120" class="mx-auto mt-14 sm:mt-16 max-w-[540px] grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-4 text-center">
             <div>
-                <p class="text-[44px] sm:text-[64px] font-extrabold leading-[1.12] tracking-[-1.28px] text-brand-teal">1000+</p>
+                <p class="text-[44px] sm:text-[64px] font-extrabold leading-[1.12] tracking-[-1.28px] text-brand-teal">1,000+</p>
                 <p class="mt-2 text-[18px] sm:text-[22px] font-normal leading-7.5 text-[#3f3e3e]">Brand Trust Us</p>
             </div>
             <div>
