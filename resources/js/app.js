@@ -175,16 +175,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Mobile Menu Toggle
-    const mobileToggle = document.getElementById("mobile-menu-toggle");
-    const mobileMenu = document.getElementById("mobile-menu");
-    if (mobileToggle && mobileMenu) {
-        mobileToggle.addEventListener("click", () => {
-            const isOpen = !mobileMenu.classList.contains("hidden");
-            mobileMenu.classList.toggle("hidden", isOpen);
-            mobileToggle.setAttribute("aria-expanded", String(!isOpen));
-        });
-    }
+    // Mobile menu & accordions are handled inline inside components/navbar.blade.php
+    // so they work immediately even without rebuilding Vite assets.
 
     // Desktop Nav Dropdowns (hover + click)
     document.querySelectorAll("[data-dropdown-toggle]").forEach((btn) => {

@@ -323,24 +323,152 @@
                 </a>
             </div>
 
-            <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center rounded-xl border border-brand-border p-2 text-brand-navy hover:bg-brand-mint">
-                <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center rounded-xl border border-brand-border p-2 text-brand-navy hover:bg-brand-mint transition-colors cursor-pointer">
+                <svg id="mobile-icon-open" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <svg id="mobile-icon-close" class="hidden size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
         </div>
 
-        <div id="mobile-menu" class="hidden lg:hidden mt-4 pt-4 border-t border-brand-border space-y-2">
-            <a href="{{ route('home') }}#industries" class="block rounded-xl px-3 py-2 text-[15px] font-medium text-brand-navy hover:bg-brand-mint">Solutions</a>
-            <a href="{{ route('docs.show') }}" class="block rounded-xl px-3 py-2 text-[15px] font-medium text-brand-navy hover:bg-brand-mint">Resources</a>
-            <a href="{{ route('home') }}#features" class="block rounded-xl px-3 py-2 text-[15px] font-medium text-brand-navy hover:bg-brand-mint">Products</a>
-            <a href="{{ route('tools.link-generator') }}" class="block rounded-xl px-3 py-2 text-[15px] font-medium text-brand-navy hover:bg-brand-mint">Tools</a>
-            <a href="{{ route('pricing.show') }}" class="block rounded-xl px-3 py-2 text-[15px] font-medium text-brand-navy hover:bg-brand-mint">Pricing</a>
-            <a href="{{ route('contact.show') }}" class="block rounded-xl px-3 py-2 text-[15px] font-medium text-brand-navy hover:bg-brand-mint">Contact Us</a>
-            <div class="pt-3 flex items-center gap-3">
-                <a href="{{ $siteSettings->register_url }}" class="flex-1 text-center rounded-[13px] border border-brand-border py-2.5 text-[15px] font-semibold text-brand-navy">Register</a>
-                <a href="{{ $siteSettings->login_url }}" class="flex-1 text-center rounded-[13px] bg-brand-dark-green py-2.5 text-[15px] font-semibold text-white">Login</a>
+        @php
+            $mobileGroups = [
+                ['id' => 'm-solutions', 'label' => 'Solutions', 'folder' => 'solutions', 'items' => $solutionsMenu],
+                ['id' => 'm-resources', 'label' => 'Resources', 'folder' => 'resources', 'items' => $resourcesMenu],
+                ['id' => 'm-products', 'label' => 'Products', 'folder' => 'products', 'items' => $productsMenu],
+                ['id' => 'm-tools', 'label' => 'Tools', 'folder' => 'tools', 'items' => $toolsMenu],
+            ];
+        @endphp
+
+        <div id="mobile-menu" class="hidden lg:hidden mt-3 pt-3 border-t border-brand-border max-h-[calc(100dvh-96px)] overflow-y-auto overscroll-contain pr-1" style="-webkit-overflow-scrolling: touch;">
+            <div class="space-y-1">
+                @foreach ($mobileGroups as $group)
+                    <div class="rounded-xl border border-transparent">
+                        <button
+                            type="button"
+                            data-mobile-accordion="{{ $group['id'] }}"
+                            aria-expanded="false"
+                            aria-controls="{{ $group['id'] }}"
+                            class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[15px] font-semibold text-brand-navy hover:bg-brand-mint transition-colors cursor-pointer"
+                        >
+                            <span>{{ $group['label'] }}</span>
+                            <svg data-mobile-chevron class="size-4 text-brand-navy-muted transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                            </svg>
+                        </button>
+
+                        <div id="{{ $group['id'] }}" data-mobile-accordion-panel class="hidden pb-2 pt-1 pl-2 pr-1 space-y-0.5">
+                            @foreach ($group['items'] as $item)
+                                @php
+                                    $mobileHref = str_starts_with($item['href'], '#') ? route('home') . $item['href'] : $item['href'];
+                                @endphp
+                                <a href="{{ $mobileHref }}" class="flex items-center gap-3 rounded-xl px-2.5 py-2 hover:bg-[#f2f5f6] transition-colors">
+                                    <span class="flex size-8.5 shrink-0 items-center justify-center rounded-lg bg-brand-mint-badge">
+                                        <img src="{{ asset('assets/' . $group['folder'] . '/' . $item['icon']) }}" alt="{{ $item['title'] }}" class="size-4 object-contain">
+                                    </span>
+                                    <span class="min-w-0">
+                                        <span class="block text-[13.5px] font-bold leading-tight text-brand-navy">{{ $item['title'] }}</span>
+                                        <span class="block mt-0.5 text-[11.5px] leading-snug text-brand-navy-muted">{{ $item['desc'] }}</span>
+                                    </span>
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
+                @endforeach
+
+                <a href="{{ route('pricing.show') }}" class="block rounded-xl px-3 py-2.5 text-[15px] font-semibold text-brand-navy hover:bg-brand-mint transition-colors">Pricing</a>
+                <a href="{{ route('contact.show') }}" class="block rounded-xl px-3 py-2.5 text-[15px] font-semibold text-brand-navy hover:bg-brand-mint transition-colors">Contact Us</a>
+            </div>
+
+            <div class="mt-3 pt-3 pb-1 border-t border-brand-border flex items-center gap-3">
+                <a href="{{ $siteSettings->register_url }}" class="flex-1 text-center rounded-[13px] border border-brand-border py-2.5 text-[15px] font-semibold text-brand-navy hover:bg-brand-mint transition-colors">Register</a>
+                <a href="{{ $siteSettings->login_url }}" class="flex-1 text-center rounded-[13px] bg-brand-dark-green py-2.5 text-[15px] font-semibold text-white hover:bg-[#056d39] transition-colors">Login</a>
             </div>
         </div>
     </nav>
 </header>
+
+<script>
+    (function () {
+        const initMobileNav = function () {
+            const toggle = document.getElementById('mobile-menu-toggle');
+            const menu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('mobile-icon-open');
+            const iconClose = document.getElementById('mobile-icon-close');
+            const header = toggle ? toggle.closest('header') : null;
+
+            if (!toggle || !menu || toggle.dataset.navBound === '1') return;
+            toggle.dataset.navBound = '1';
+
+            function setMenuOpen(open) {
+                menu.classList.toggle('hidden', !open);
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (iconOpen) iconOpen.classList.toggle('hidden', open);
+                if (iconClose) iconClose.classList.toggle('hidden', !open);
+                document.body.classList.toggle('overflow-hidden', open && window.innerWidth < 1024);
+            }
+
+            toggle.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                setMenuOpen(menu.classList.contains('hidden'));
+            });
+
+            menu.querySelectorAll('[data-mobile-accordion]').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const targetId = btn.getAttribute('data-mobile-accordion');
+                    const panel = document.getElementById(targetId);
+                    if (!panel) return;
+                    const willOpen = panel.classList.contains('hidden');
+
+                    menu.querySelectorAll('[data-mobile-accordion-panel]').forEach(function (p) {
+                        p.classList.add('hidden');
+                    });
+                    menu.querySelectorAll('[data-mobile-accordion]').forEach(function (b) {
+                        b.setAttribute('aria-expanded', 'false');
+                        const ch = b.querySelector('[data-mobile-chevron]');
+                        if (ch) ch.classList.remove('rotate-180');
+                    });
+
+                    if (willOpen) {
+                        panel.classList.remove('hidden');
+                        btn.setAttribute('aria-expanded', 'true');
+                        const ch = btn.querySelector('[data-mobile-chevron]');
+                        if (ch) ch.classList.add('rotate-180');
+                        setTimeout(function () {
+                            btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                        }, 50);
+                    }
+                });
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!menu.classList.contains('hidden') && header && !header.contains(e.target)) {
+                    setMenuOpen(false);
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+                    setMenuOpen(false);
+                }
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 1024 && !menu.classList.contains('hidden')) {
+                    setMenuOpen(false);
+                }
+            });
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initMobileNav);
+        } else {
+            initMobileNav();
+        }
+    })();
+</script>
